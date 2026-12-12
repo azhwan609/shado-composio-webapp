@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shiwa Web Panel — Robot Browser</title>
+<meta name="description" content="Web version of the Shiwa/Shado Telegram robot browser panel: search, Telegram Web, Instagram, Google, GitHub and Composio.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#131311;--card:#1a1a19;--line:#343431;--muted:#a09e96;--accent:#c6613f;--accent2:#eda27f;--green:#9ed3a8}
+html,body{background:var(--bg);color:#f2f0eb;font-family:Tahoma,Arial,sans-serif}
+body{background:radial-gradient(60% 42% at 50% 0%,rgba(198,97,63,.2),transparent 70%),var(--bg);min-height:100dvh;padding:24px 16px 48px}
+.wrap{max-width:620px;margin:0 auto}.topbar{display:flex;gap:9px;justify-content:center;padding:9px 16px;border-radius:999px;background:rgba(24,24,22,.72);border:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.18em;width:fit-content;margin:0 auto 22px}.topbar i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.hero{text-align:center;margin:10px 0 24px}.welcome{font-size:clamp(48px,14vw,104px);font-weight:900;line-height:.95;background:linear-gradient(115deg,#fff,rgba(160,240,255,.5) 35%,rgba(255,110,210,.55) 68%,#fff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.clock{margin-top:14px;font-family:ui-monospace,Menlo,monospace;font-size:clamp(24px,7vw,42px);font-weight:800;color:rgba(225,250,255,.85)}
+.sub{color:var(--muted);margin-top:10px;line-height:1.9;font-size:14px}.card{background:var(--card);border:1px solid #2c2c2a;border-radius:24px;padding:22px;margin-top:14px;box-shadow:0 22px 55px rgba(0,0,0,.45)}
+h2{font-size:19px;margin-bottom:8px}.muted{color:var(--muted);line-height:1.9;font-size:13.5px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(198,97,63,.13);border:1px solid rgba(198,97,63,.55);font-size:12px;font-weight:700;color:var(--accent2)}.pill i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.pill.on{background:rgba(120,200,140,.13);color:var(--green);border-color:rgba(120,200,140,.35)}.pill.on i{background:#78c88c}
+input,select{width:100%;margin-top:12px;padding:15px;border-radius:14px;border:1px solid var(--line);background:#111110;color:#f2f0eb;font-size:15px;font-family:inherit}
+button,a.btn{appearance:none;display:inline-block;text-align:center;border:1px solid var(--line);background:#20201e;color:#f2f0eb;border-radius:14px;padding:14px 16px;font-size:14px;font-weight:800;cursor:pointer;text-decoration:none;font-family:inherit}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff;width:100%;margin-top:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.tool small{display:block;margin-top:5px;font-size:11px;font-weight:400;color:var(--muted);line-height:1.7}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.note{font-size:12px;color:var(--muted);line-height:1.9;margin-top:12px}footer{text-align:center;color:#6f6d66;font-size:11.5px;margin-top:28px;line-height:2}a{color:var(--accent2)}
+</style></head><body><div class="wrap">
+<div class="topbar"><i></i> SHIWA WEB PANEL</div>
+<div class="hero"><div class="welcome">WELCOME</div><div class="clock" id="clock">--:--:--</div><p class="sub">نسخه وب پنل ربات مرورگر شیوا — همون پنل داخل تلگرام، حالا روی وب عمومی.<br>سرچ کن، تلگرام وب رو باز کن، یا مستقیم برو سراغ اینستاگرام، گوگل، گیت‌هاب و Composio.</p></div>
+<div class="card"><h2>🛡️ اتصال امن سروری</h2><p class="muted">وقتی این صفحه باز می‌شه، وضعیت ایجنت سروری به‌صورت خودکار چک می‌شه — همون سروری که ربات تلگرامت روش کار می‌کنه.</p><div class="row"><span class="pill" id="vpnPill"><i></i><span id="vpnText">در حال بررسی اتصال امن…</span></span><button id="recheck" type="button">بررسی دوباره</button></div><p class="note">نکته صادقانه: هیچ وب‌سایتی نمی‌تواند VPN گوشی یا کامپیوتر شما را خودکار روشن کند؛ این چراغ یعنی اتصال امن همین پنل با سرور ایجنت (HTTPS). برای VPN دستگاه، VPN خودتان را روشن کنید.</p></div>
+<div class="card"><h2>🔎 سرچ سریع</h2><p class="muted">عبارتت رو بنویس و موتور جستجو رو انتخاب کن. برای سرچ داخل تلگرام، دکمه Telegram Web رو بزن و بعد از ورود، سرچ بالای خود تلگرام رو استفاده کن.</p><form id="searchForm"><input id="q" type="search" placeholder="چی سرچ کنم؟" autocomplete="off"><select id="engine"><option value="google">Google</option><option value="bing">Bing</option><option value="ddg">DuckDuckGo</option></select><button class="primary" type="submit">جستجو در مرورگر</button></form><div class="row"><a class="btn" href="https://web.telegram.org/" target="_blank" rel="noopener">✈️ باز کردن Telegram Web و سرچ داخل تلگرام</a></div></div>
+<div class="card"><h2>🌐 باز کردن با مرورگر</h2><p class="muted">هر آدرسی رو وارد کن تا مثل دکمه Open robot browser ربات، مستقیم توی مرورگرت باز بشه.</p><form id="openForm"><input id="url" type="text" inputmode="url" placeholder="example.com" autocomplete="off"><button class="primary" type="submit">باز کردن با مرورگر</button></form></div>
+<div class="card"><h2>🧰 قسمت‌های پنل</h2><div class="grid">
+<a class="btn tool" href="https://web.telegram.org/" target="_blank" rel="noopener">Telegram Web<small>چت و سرچ داخل تلگرام</small></a>
+<a class="btn tool" href="https://t.me/ShiwaCoreBot" target="_blank" rel="noopener">ربات شیوا<small>@ShiwaCoreBot در تلگرام</small></a>
+<a class="btn tool" href="https://www.instagram.com/accounts/login/" target="_blank" rel="noopener">Instagram<small>صفحه رسمی لاگین اینستاگرام — پسورد فقط همان‌جا وارد می‌شود</small></a>
+<a class="btn tool" href="https://www.google.com/" target="_blank" rel="noopener">Google<small>سرچ سریع گوگل</small></a>
+<a class="btn tool" href="https://github.com/azhwan609" target="_blank" rel="noopener">GitHub<small>ریپوهای من</small></a>
+<a class="btn tool" href="https://dashboard.composio.dev/" target="_blank" rel="noopener">Composio<small>داشبورد Composio</small></a>
+<a class="btn tool" href="https://shado-agent.onrender.com/panel" target="_blank" rel="noopener">Agent Panel<small>پنل ایجنت سروری — برای ورود کامل از داخل ربات بازش کن</small></a>
+<a class="btn tool" href="https://shado-agent.onrender.com/health" target="_blank" rel="noopener">وضعیت سرور<small>چک زنده بودن ایجنت</small></a>
+</div></div>
+<footer>Shiwa Web Panel • ساخته‌شده از روی پنل ربات @ShiwaCoreBot<br>هیچ نام کاربری یا پسوردی در این صفحه جمع‌آوری یا ذخیره نمی‌شود.</footer></div>
+<script>
+function tick(){var d=new Date();function p(n){return String(n).padStart(2,'0')}document.getElementById('clock').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}tick();setInterval(tick,1000);
+var pill=document.getElementById('vpnPill'),vpnText=document.getElementById('vpnText');
+async function checkServer(){pill.classList.remove('on');vpnText.textContent='در حال بررسی اتصال امن…';try{var c=new AbortController();setTimeout(function(){c.abort()},15000);var r=await fetch('https://shado-agent.onrender.com/health',{signal:c.signal});var d=await r.json();if(r.ok&&d.ok){pill.classList.add('on');vpnText.textContent='اتصال امن سروری روشن است — Agent آماده';return}}catch(e){}vpnText.textContent='سرور در حال بیدار شدن است — چند ثانیه دیگر دوباره بررسی کن'}
+document.getElementById('recheck').addEventListener('click',checkServer);checkServer();
+document.getElementById('searchForm').addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('q').value.trim();if(!q)return;var en=document.getElementById('engine').value;var u=en==='bing'?'https://www.bing.com/search?q=':en==='ddg'?'https://duckduckgo.com/?q=':'https://www.google.com/search?q=';window.open(u+encodeURIComponent(q),'_blank','noopener')});
+document.getElementById('openForm').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('url').value.trim();if(!v)return;if(!/^https?:\/\//i.test(v))v='https://'+v;window.open(v,'_blank','noopener')});
+</script></body></html>
