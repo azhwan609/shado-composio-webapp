@@ -21,7 +21,15 @@ nav{position:sticky;top:12px;z-index:50;display:flex;align-items:center;gap:4px;
 nav a{color:var(--muted);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.14em;padding:10px 12px;border-radius:999px}
 nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
 .dot{margin-left:auto;margin-right:10px;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}
-.hero{text-align:center;padding:58px 0 26px}
+.vpnbar{position:sticky;top:76px;z-index:49;display:flex;justify-content:center;margin-top:12px}
+.vpn-badge{display:inline-flex;align-items:center;gap:10px;padding:12px 26px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.32em;background:rgba(10,13,20,.62);border:1px solid var(--line);color:var(--muted);backdrop-filter:blur(20px) saturate(160%);box-shadow:0 16px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer}
+.vpn-badge i{width:10px;height:10px;border-radius:50%;background:#5f6b7d;flex:none}
+.vpn-badge.on{color:#06130b;background:linear-gradient(115deg,#d6ffe7,var(--green));border-color:transparent;box-shadow:0 0 38px rgba(125,255,178,.5),0 16px 40px rgba(0,0,0,.35)}
+.vpn-badge.on i{background:#00a651;box-shadow:0 0 14px #00a651;animation:pulse 1.6s infinite}
+.vpn-badge.ready{color:var(--green);border-color:rgba(125,255,178,.55);box-shadow:0 0 26px rgba(125,255,178,.22),0 16px 40px rgba(0,0,0,.4)}
+.vpn-badge.ready i{background:var(--green);box-shadow:0 0 12px var(--green)}
+@keyframes pulse{50%{opacity:.45}}
+.hero{text-align:center;padding:44px 0 26px}
 .word{font-size:clamp(64px,17vw,132px);font-weight:900;letter-spacing:.12em;line-height:.9;background:linear-gradient(115deg,#fff 10%,var(--cyan) 38%,var(--violet) 65%,var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 26px rgba(140,170,255,.35))}
 .clock{margin-top:16px;font-family:ui-monospace,Menlo,monospace;font-size:15px;letter-spacing:.5em;color:rgba(230,242,255,.75)}
 .tag{margin-top:12px;font-size:10px;letter-spacing:.42em;color:var(--muted)}
@@ -56,6 +64,7 @@ footer{text-align:center;margin-top:30px;font-size:9px;letter-spacing:.4em;color
 @media(max-width:520px){.apps{grid-template-columns:repeat(3,1fr)}nav a{padding:10px 8px}.vpn{flex-direction:column;text-align:center}.row{justify-content:center}}
 </style></head><body><div class="wrap">
 <nav><div class="logo"><b>SHIWA</b></div><a href="#home">HOME</a><a href="#browser">BROWSER</a><a href="#apps">APPS</a><a href="#vpn">VPN</a><a href="#agent">AGENT</a><i class="dot" id="navDot"></i></nav>
+<div class="vpnbar"><div class="vpn-badge" id="vpnBadge"><i></i><span id="vpnBadgeText">VPN CHECKING</span></div></div>
 <section class="hero" id="home"><div class="word">SHIWA</div><div class="clock" id="clock">--:--:--</div><div class="tag">LUXURY PRIVATE PANEL</div></section>
 <section class="glass" id="browser"><div class="label">BROWSER</div>
 <form class="omni" id="omni"><input id="q" type="text" placeholder="Search or enter address" autocomplete="off" spellcheck="false"><button class="go" type="submit">GO</button></form>
@@ -74,14 +83,16 @@ footer{text-align:center;margin-top:30px;font-size:9px;letter-spacing:.4em;color
 <section class="glass" id="agent"><div class="label">AGENT</div><div class="stats"><div class="stat"><b id="stServer">—</b><span>SERVER</span></div><div class="stat"><b id="stPing">—</b><span>PING</span></div><div class="stat"><b id="stMode">TIAGO</b><span>MODE</span></div></div><div class="row" style="margin-top:16px"><a class="btn solid" href="/panel">OPEN AGENT CONSOLE</a><a class="btn" href="https://t.me/ShiwaCoreBot" target="_blank" rel="noopener">OPEN BOT</a></div></section>
 <footer>SHIWA © LUXURY PANEL</footer></div>
 <script>
-var mode='search';
+var mode='search',serverOn=false;
 function tick(){var d=new Date();function p(n){return String(n).padStart(2,'0')}document.getElementById('clock').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}tick();setInterval(tick,1000);
-function setMode(m){mode=m;document.querySelectorAll('.mode').forEach(function(e){e.classList.toggle('on',e.dataset.mode===m)});document.getElementById('stMode').textContent=m==='search'?'TIAGO':m.toUpperCase()}
+function updateBadge(){var b=document.getElementById('vpnBadge'),t=document.getElementById('vpnBadgeText');b.classList.remove('on','ready');if(serverOn&&mode==='tunnel'){b.classList.add('on');t.textContent='VPN ON'}else if(serverOn){b.classList.add('ready');t.textContent='VPN READY'}else{t.textContent='VPN WAKING'}}
+function setMode(m){mode=m;document.querySelectorAll('.mode').forEach(function(e){e.classList.toggle('on',e.dataset.mode===m)});document.getElementById('stMode').textContent=m==='search'?'TIAGO':m.toUpperCase();updateBadge()}
 document.querySelectorAll('.mode').forEach(function(e){e.addEventListener('click',function(){setMode(e.dataset.mode)})});
+document.getElementById('vpnBadge').addEventListener('click',function(){document.getElementById('vpn').scrollIntoView({behavior:'smooth'})});
 document.getElementById('omni').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('q').value.trim();if(!v)return;var isUrl=/^https?:\/\//i.test(v)||(!/\s/.test(v)&&/^[^\s]+\.[a-z]{2,}([/?#].*)?$/i.test(v));if(!isUrl){window.location.assign('https://search.tiago.zip/?q='+encodeURIComponent(v));return}var url=/^https?:\/\//i.test(v)?v:'https://'+v;if(mode==='tunnel'){window.location.assign('/go?u='+encodeURIComponent(url))}else{window.open(url,'_blank','noopener')}});
 var ring=document.getElementById('ring'),vpnTitle=document.getElementById('vpnTitle'),vpnMeta=document.getElementById('vpnMeta');
-async function check(){var t0=performance.now();try{var r=await fetch('/health',{cache:'no-store'});var d=await r.json();var ms=Math.max(1,Math.round(performance.now()-t0));if(r.ok&&d.ok){ring.textContent='ON';vpnTitle.textContent='TUNNEL READY';vpnMeta.innerHTML='SERVER · FRANKFURT<br>PING · '+ms+' MS · '+(d.hyperbrowser?'AGENT ONLINE':'');document.getElementById('stServer').textContent='ONLINE';document.getElementById('stPing').textContent=ms+' MS';return}}catch(e){}ring.textContent='···';vpnTitle.textContent='WAKING SERVER';vpnMeta.innerHTML='SERVER · FRANKFURT<br>PING · —';document.getElementById('stServer').textContent='WAKING'}
+async function check(){var t0=performance.now();try{var r=await fetch('/health',{cache:'no-store'});var d=await r.json();var ms=Math.max(1,Math.round(performance.now()-t0));if(r.ok&&d.ok){serverOn=true;ring.textContent='ON';vpnTitle.textContent='TUNNEL READY';vpnMeta.innerHTML='SERVER · FRANKFURT<br>PING · '+ms+' MS · '+(d.hyperbrowser?'AGENT ONLINE':'');document.getElementById('stServer').textContent='ONLINE';document.getElementById('stPing').textContent=ms+' MS';updateBadge();return}}catch(e){}serverOn=false;ring.textContent='···';vpnTitle.textContent='WAKING SERVER';vpnMeta.innerHTML='SERVER · FRANKFURT<br>PING · —';document.getElementById('stServer').textContent='WAKING';updateBadge()}
 document.getElementById('recheck').addEventListener('click',check);
 document.getElementById('enableTunnel').addEventListener('click',function(){setMode('tunnel');document.getElementById('browser').scrollIntoView({behavior:'smooth'});document.getElementById('q').focus()});
-check();
+check();setInterval(check,30000);
 </script></body></html>
