@@ -62,135 +62,32 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
 .stat span{font-size:9px;letter-spacing:.26em;color:var(--muted);font-weight:800}
 footer{text-align:center;margin-top:30px;font-size:9px;letter-spacing:.4em;color:#485263}
 @media(max-width:520px){.apps{grid-template-columns:repeat(3,1fr)}nav a{padding:10px 8px}.vpn{flex-direction:column;text-align:center}.row{justify-content:center}}
-/* Instagram Light Button — From Uiverse.io by Juanes200122 - https://uiverse.io/Juanes200122/shaggy-grasshopper-13 — MIT License, Copyright (c) kamehame-ha (kameHame HA), Juanes200122 (Juan Esteban) */
 .uv-stage { background: #171717; border-radius: 22px; padding: 20px 0 48px; display: flex; justify-content: center; overflow: hidden; }
-.uv-light-button {
-  --uv-s: 0.55;
-  --uv-grad: linear-gradient(45deg, #FEDA77 0%, #F58529 22%, #DD2A7B 50%, #8134AF 78%, #515BD4 100%);
-  --uv-beam-grad: linear-gradient(180deg, #8134AF 0%, #DD2A7B 28%, #F58529 54%, rgba(245, 133, 41, 0) 80%, rgba(245, 133, 41, 0) 100%);
-}
-.uv-light-button button.uv-bt {
-  --uv-lit: 0;
-  --uv-outline: #3d3d3d;
-  --uv-beam: transparent;
-  position: relative;
-  height: calc(200px * var(--uv-s));
-  display: flex;
-  align-items: flex-end;
-  outline: none;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  font-size: calc(13.33px * var(--uv-s));
-}
-.uv-light-button button.uv-bt.uv-on {
-  --uv-lit: 1;
-  --uv-outline: transparent;
-  --uv-beam: var(--uv-beam-grad);
-}
-.uv-light-button button.uv-bt .uv-button-holder {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: calc(100px * var(--uv-s));
-  width: calc(100px * var(--uv-s));
-  background-color: #0a0a0a;
-  border-radius: 5px;
-  color: #5c5c5c;
-  font-weight: 700;
-  transition: 300ms;
-  outline: var(--uv-outline) 2px solid;
-  outline-offset: 2px;
-}
-.uv-light-button button.uv-bt .uv-button-holder::before {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 9px;
-  padding: 2px;
-  background: var(--uv-grad);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  opacity: var(--uv-lit);
-  transition: 300ms;
-  pointer-events: none;
-}
-.uv-light-button button.uv-bt .uv-button-holder svg {
-  height: calc(50px * var(--uv-s));
-  width: calc(36px * var(--uv-s));
-  fill: #5c5c5c;
-}
-.uv-light-button button.uv-bt .uv-button-holder svg .uv-ig-fill {
-  opacity: var(--uv-lit);
-  transition: 300ms;
-}
-.uv-light-button button.uv-bt .uv-button-holder p {
-  position: absolute;
-  top: calc(100% + 14px);
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
-  white-space: nowrap;
-  font-size: calc(18px * var(--uv-s));
-}
-.uv-light-button button.uv-bt .uv-button-holder p::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  background: var(--uv-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  opacity: var(--uv-lit);
-  transition: 300ms;
-}
-.uv-light-button button.uv-bt .uv-light-holder {
-  position: absolute;
-  height: calc(200px * var(--uv-s));
-  width: calc(100px * var(--uv-s));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.uv-light-button button.uv-bt .uv-light-holder .uv-dot {
-  position: absolute;
-  top: 0;
-  width: calc(10px * var(--uv-s));
-  height: calc(10px * var(--uv-s));
-  background-color: #3d3d3d;
-  border-radius: 10px;
-  z-index: 2;
-}
-.uv-light-button button.uv-bt .uv-light-holder .uv-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--uv-grad);
-  opacity: var(--uv-lit);
-  transition: 300ms;
-}
-.uv-light-button button.uv-bt .uv-light-holder .uv-light {
-  position: absolute;
-  top: 0;
-  width: calc(200px * var(--uv-s));
-  height: calc(200px * var(--uv-s));
-  clip-path: polygon(50% 0%, 25% 100%, 75% 100%);
-  background: var(--uv-beam);
-}
-@media (hover: hover) {
-  .uv-light-button button.uv-bt:hover {
-    --uv-lit: 1;
-    --uv-outline: transparent;
-    --uv-beam: var(--uv-beam-grad);
-  }
-}
+.uv-light-button { --uv-s: 0.55; --uv-grad: linear-gradient(45deg, #FEDA77 0%, #F58529 22%, #DD2A7B 50%, #8134AF 78%, #515BD4 100%); --uv-beam-grad: linear-gradient(180deg, #8134AF 0%, #DD2A7B 28%, #F58529 54%, rgba(245, 133, 41, 0) 80%, rgba(245, 133, 41, 0) 100%); }
+.uv-light-button button.uv-bt { --uv-lit: 0; --uv-outline: #3d3d3d; --uv-beam: transparent; position: relative; height: calc(200px * var(--uv-s)); display: flex; align-items: flex-end; outline: none; background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; font-size: calc(13.33px * var(--uv-s)); }
+.uv-light-button button.uv-bt.uv-on { --uv-lit: 1; --uv-outline: transparent; --uv-beam: var(--uv-beam-grad); }
+.uv-light-button button.uv-bt .uv-button-holder { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; height: calc(100px * var(--uv-s)); width: calc(100px * var(--uv-s)); background-color: #0a0a0a; border-radius: 5px; color: #5c5c5c; font-weight: 700; transition: 300ms; outline: var(--uv-outline) 2px solid; outline-offset: 2px; }
+.uv-light-button button.uv-bt .uv-button-holder::before { content: ""; position: absolute; inset: -4px; border-radius: 9px; padding: 2px; background: var(--uv-grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: var(--uv-lit); transition: 300ms; pointer-events: none; }
+.uv-light-button button.uv-bt .uv-button-holder svg { height: calc(50px * var(--uv-s)); width: calc(36px * var(--uv-s)); fill: #5c5c5c; }
+.uv-light-button button.uv-bt .uv-button-holder svg .uv-ig-fill { opacity: var(--uv-lit); transition: 300ms; }
+.uv-light-button button.uv-bt .uv-button-holder p { position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%); margin: 0; white-space: nowrap; font-size: calc(18px * var(--uv-s)); }
+.uv-light-button button.uv-bt .uv-button-holder p::after { content: attr(data-text); position: absolute; inset: 0; background: var(--uv-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; opacity: var(--uv-lit); transition: 300ms; }
+.uv-light-button button.uv-bt .uv-light-holder { position: absolute; height: calc(200px * var(--uv-s)); width: calc(100px * var(--uv-s)); display: flex; flex-direction: column; align-items: center; }
+.uv-light-button button.uv-bt .uv-light-holder .uv-dot { position: absolute; top: 0; width: calc(10px * var(--uv-s)); height: calc(10px * var(--uv-s)); background-color: #3d3d3d; border-radius: 10px; z-index: 2; }
+.uv-light-button button.uv-bt .uv-light-holder .uv-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--uv-grad); opacity: var(--uv-lit); transition: 300ms; }
+.uv-light-button button.uv-bt .uv-light-holder .uv-light { position: absolute; top: 0; width: calc(200px * var(--uv-s)); height: calc(200px * var(--uv-s)); clip-path: polygon(50% 0%, 25% 100%, 75% 100%); background: var(--uv-beam); }
+@media (hover: hover) { .uv-light-button button.uv-bt:hover { --uv-lit: 1; --uv-outline: transparent; --uv-beam: var(--uv-beam-grad); } }
+.gh-stage { background: #171717; border-radius: 22px; padding: 20px 0 48px; display: flex; justify-content: center; overflow: hidden; }
+.gh-light-button { --uv-s: 0.55; --uv-accent: #E6EDF3; --uv-accent-fade: rgba(230, 237, 243, 0); }
+.gh-light-button button.gh-bt { --uv-icon: #5c5c5c; --uv-outline: #3d3d3d; --uv-dot: #3d3d3d; --uv-beam: transparent; position: relative; height: calc(200px * var(--uv-s)); display: flex; align-items: flex-end; outline: none; background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; font-size: calc(13.33px * var(--uv-s)); }
+.gh-light-button button.gh-bt.uv-on { --uv-icon: var(--uv-accent); --uv-outline: var(--uv-accent); --uv-dot: var(--uv-accent); --uv-beam: linear-gradient(180deg, var(--uv-accent) 0%, var(--uv-accent-fade) 75%, var(--uv-accent-fade) 100%); }
+.gh-light-button button.gh-bt .gh-button-holder { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; height: calc(100px * var(--uv-s)); width: calc(100px * var(--uv-s)); background-color: #0a0a0a; border-radius: 5px; color: var(--uv-icon); font-weight: 700; transition: 300ms; outline: var(--uv-outline) 2px solid; outline-offset: 2px; }
+.gh-light-button button.gh-bt .gh-button-holder svg { height: calc(50px * var(--uv-s)); width: calc(36px * var(--uv-s)); fill: var(--uv-icon); transition: 300ms; }
+.gh-light-button button.gh-bt .gh-button-holder p { position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%); margin: 0; white-space: nowrap; font-size: calc(18px * var(--uv-s)); }
+.gh-light-button button.gh-bt .gh-light-holder { position: absolute; height: calc(200px * var(--uv-s)); width: calc(100px * var(--uv-s)); display: flex; flex-direction: column; align-items: center; }
+.gh-light-button button.gh-bt .gh-light-holder .gh-dot { position: absolute; top: 0; width: calc(10px * var(--uv-s)); height: calc(10px * var(--uv-s)); background-color: var(--uv-dot); border-radius: 10px; z-index: 2; transition: 300ms; }
+.gh-light-button button.gh-bt .gh-light-holder .gh-light { position: absolute; top: 0; width: calc(200px * var(--uv-s)); height: calc(200px * var(--uv-s)); clip-path: polygon(50% 0%, 25% 100%, 75% 100%); background: var(--uv-beam); }
+@media (hover: hover) { .gh-light-button button.gh-bt:hover { --uv-icon: var(--uv-accent); --uv-outline: var(--uv-accent); --uv-dot: var(--uv-accent); --uv-beam: linear-gradient(180deg, var(--uv-accent) 0%, var(--uv-accent-fade) 75%, var(--uv-accent-fade) 100%); } }
 </style></head><body><div class="wrap">
 <nav><div class="logo"><b>SHIWA</b></div><a href="#home">HOME</a><a href="#browser">BROWSER</a><a href="#apps">APPS</a><a href="#vpn">VPN</a><a href="#agent">AGENT</a><i class="dot" id="navDot"></i></nav>
 <div class="vpnbar"><div class="vpn-badge" id="vpnBadge"><i></i><span id="vpnBadgeText">VPN CHECKING</span></div></div>
@@ -201,35 +98,9 @@ footer{text-align:center;margin-top:30px;font-size:9px;letter-spacing:.4em;color
 <section class="glass" id="apps"><div class="label">APPS</div><div class="apps">
 <a class="app" href="https://web.telegram.org/" target="_blank" rel="noopener"><i class="ic" style="--c1:#9be7ff;--c2:#3aa0ff">T</i><span>TELEGRAM</span></a>
 <a class="app" href="https://t.me/ShiwaCoreBot" target="_blank" rel="noopener"><i class="ic" style="--c1:#ffe29b;--c2:#ff9a3d">S</i><span>SHIWA BOT</span></a>
-<div class="uv-stage">
-  <div class="uv-light-button">
-    <button class="uv-bt" id="uv-toggle-btn-ig" aria-pressed="false">
-      <div class="uv-light-holder">
-        <div class="uv-dot"></div>
-        <div class="uv-light"></div>
-      </div>
-      <div class="uv-button-holder">
-        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
-          <defs>
-            <linearGradient id="uv-ig-grad" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0%" stop-color="#FEDA77"></stop>
-              <stop offset="22%" stop-color="#F58529"></stop>
-              <stop offset="50%" stop-color="#DD2A7B"></stop>
-              <stop offset="78%" stop-color="#8134AF"></stop>
-              <stop offset="100%" stop-color="#515BD4"></stop>
-            </linearGradient>
-            <path id="uv-ig-path" d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"></path>
-          </defs>
-          <use href="#uv-ig-path"></use>
-          <use href="#uv-ig-path" class="uv-ig-fill" fill="url(#uv-ig-grad)"></use>
-        </svg>
-        <p data-text="Instagram">Instagram</p>
-      </div>
-    </button>
-  </div>
-</div>
+<div class="uv-stage"><div class="uv-light-button"><button class="uv-bt" id="uv-toggle-btn-ig" aria-pressed="false"><div class="uv-light-holder"><div class="uv-dot"></div><div class="uv-light"></div></div><div class="uv-button-holder"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16"><defs><linearGradient id="uv-ig-grad" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#FEDA77"></stop><stop offset="22%" stop-color="#F58529"></stop><stop offset="50%" stop-color="#DD2A7B"></stop><stop offset="78%" stop-color="#8134AF"></stop><stop offset="100%" stop-color="#515BD4"></stop></linearGradient><path id="uv-ig-path" d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"></path></defs><use href="#uv-ig-path"></use><use href="#uv-ig-path" class="uv-ig-fill" fill="url(#uv-ig-grad)"></use></svg><p data-text="Instagram">Instagram</p></div></button></div></div>
+<div class="gh-stage"><div class="gh-light-button"><button class="gh-bt" id="uv-toggle-btn-gh" aria-pressed="false"><div class="gh-light-holder"><div class="gh-dot"></div><div class="gh-light"></div></div><div class="gh-button-holder"><svg viewBox="0 0 496 512" xmlns="http://www.w3.org/2000/svg"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3 .3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5 .3-6.2 2.3zm44.2-1.7c-2.9 .7-4.9 2.6-4.6 4.9 .3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3 .7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3 .3 2.9 2.3 3.9 1.6 1 3.6 .7 4.3-.7 .7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3 .7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3 .7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path></svg><p>GitHub</p></div></button></div></div>
 <a class="app" href="https://www.google.com/" target="_blank" rel="noopener"><i class="ic" style="--c1:#ffffff;--c2:#9fd0ff">G</i><span>GOOGLE</span></a>
-<a class="app" href="https://github.com/azhwan609" target="_blank" rel="noopener"><i class="ic" style="--c1:#d7dee9;--c2:#697586">GH</i><span>GITHUB</span></a>
 <a class="app" href="https://dashboard.composio.dev/" target="_blank" rel="noopener"><i class="ic" style="--c1:#b8ffe0;--c2:#35c48d">C</i><span>COMPOSIO</span></a>
 <a class="app" href="https://search.tiago.zip/" target="_blank" rel="noopener"><i class="ic" style="--c1:#c8b8ff;--c2:#5c7cff">TZ</i><span>TIAGO</span></a>
 <a class="app" href="/panel"><i class="ic" style="--c1:#ffd0a8;--c2:#ff6a88">A</i><span>AGENT</span></a>
@@ -253,9 +124,10 @@ check();setInterval(check,30000);
 </script>
 <script>
   var uvBtnIg = document.getElementById('uv-toggle-btn-ig');
-  uvBtnIg.addEventListener('click', function () {
-    var on = uvBtnIg.classList.toggle('uv-on');
-    uvBtnIg.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
+  uvBtnIg.addEventListener('click', function () { var on = uvBtnIg.classList.toggle('uv-on'); uvBtnIg.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+</script>
+<script>
+  var uvBtnGh = document.getElementById('uv-toggle-btn-gh');
+  uvBtnGh.addEventListener('click', function () { var on = uvBtnGh.classList.toggle('uv-on'); uvBtnGh.setAttribute('aria-pressed', on ? 'true' : 'false'); });
 </script>
 </body></html>
