@@ -39,20 +39,62 @@ section{min-height:100dvh;scroll-snap-align:start;position:relative;overflow:hid
 .glass-btn{position:relative;z-index:2;margin-top:34px;display:inline-flex;align-items:center;justify-content:center;min-width:min(78vw,360px);padding:19px 42px;border-radius:999px;color:#fff;text-decoration:none;font-size:23px;font-weight:800;letter-spacing:.1em;background:#c6613f;border:1px solid rgba(255,255,255,.25);box-shadow:0 20px 46px rgba(0,0,0,.5)}.glass-btn:active{transform:scale(.96)}
 .hint{margin-top:18px;font-size:11.5px;letter-spacing:.26em;text-indent:.26em;color:#74726b;text-transform:uppercase}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+.uv-stage { background: #171717; border-radius: 12px; padding: 20px 0 48px; display: flex; justify-content: center; overflow: hidden; }
+.uv-light-button { --uv-s: 0.7; --uv-grad: linear-gradient(45deg, #FEDA77 0%, #F58529 22%, #DD2A7B 50%, #8134AF 78%, #515BD4 100%); --uv-beam-grad: linear-gradient(180deg, #8134AF 0%, #DD2A7B 28%, #F58529 54%, rgba(245, 133, 41, 0) 80%, rgba(245, 133, 41, 0) 100%); }
+.uv-light-button button.uv-bt { --uv-lit: 0; --uv-outline: #3d3d3d; --uv-beam: transparent; position: relative; height: calc(200px * var(--uv-s)); display: flex; align-items: flex-end; outline: none; background: none; border: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; font-size: calc(13.33px * var(--uv-s)); }
+.uv-light-button button.uv-bt.uv-on { --uv-lit: 1; --uv-outline: transparent; --uv-beam: var(--uv-beam-grad); }
+.uv-light-button button.uv-bt .uv-button-holder { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; height: calc(100px * var(--uv-s)); width: calc(100px * var(--uv-s)); background-color: #0a0a0a; border-radius: 5px; color: #5c5c5c; font-weight: 700; transition: 300ms; outline: var(--uv-outline) 2px solid; outline-offset: 2px; }
+.uv-light-button button.uv-bt .uv-button-holder::before { content: ""; position: absolute; inset: -4px; border-radius: 9px; padding: 2px; background: var(--uv-grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: var(--uv-lit); transition: 300ms; pointer-events: none; }
+.uv-light-button button.uv-bt .uv-button-holder svg { height: calc(50px * var(--uv-s)); width: calc(36px * var(--uv-s)); fill: #5c5c5c; }
+.uv-light-button button.uv-bt .uv-button-holder svg .uv-ig-fill { opacity: var(--uv-lit); transition: 300ms; }
+.uv-light-button button.uv-bt .uv-button-holder p { position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%); margin: 0; white-space: nowrap; font-size: calc(18px * var(--uv-s)); }
+.uv-light-button button.uv-bt .uv-button-holder p::after { content: attr(data-text); position: absolute; inset: 0; background: var(--uv-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; opacity: var(--uv-lit); transition: 300ms; }
+.uv-light-button button.uv-bt .uv-light-holder { position: absolute; height: calc(200px * var(--uv-s)); width: calc(100px * var(--uv-s)); display: flex; flex-direction: column; align-items: center; }
+.uv-light-button button.uv-bt .uv-light-holder .uv-dot { position: absolute; top: 0; width: calc(10px * var(--uv-s)); height: calc(10px * var(--uv-s)); background-color: #3d3d3d; border-radius: 10px; z-index: 2; }
+.uv-light-button button.uv-bt .uv-light-holder .uv-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--uv-grad); opacity: var(--uv-lit); transition: 300ms; }
+.uv-light-button button.uv-bt .uv-light-holder .uv-light { position: absolute; top: 0; width: calc(200px * var(--uv-s)); height: calc(200px * var(--uv-s)); clip-path: polygon(50% 0%, 25% 100%, 75% 100%); background: var(--uv-beam); }
+@media (hover: hover) { .uv-light-button button.uv-bt:hover { --uv-lit: 1; --uv-outline: transparent; --uv-beam: var(--uv-beam-grad); } }
+.uv-light-button button.uv-bt { width: auto; margin-top: 0; border-radius: 0; }
 </style>
 </head>
 <body>
 <div class="topbar"><i></i>SHADO AGENT</div>
 <nav class="dock"><button data-go="home" type="button">Home</button><button data-go="command" type="button">Agent</button><button data-go="composio" type="button">Composio</button><button data-go="instagram" type="button">Instagram</button></nav>
 <main class="snap">
-<section id="home"><video class="hero-img" autoplay muted loop playsinline poster="https://imageupload.io/f/WjiPAZEZ.jpg"><source src="https://drive.google.com/uc?id=1mJVT2pfhsjyD6I2qxrPhrjfJAzsGoxKS&export=download" type="video/mp4"></video><div class="hero-shade"></div><div class="welcome-glass"><div class="welcome-text">WELCOME</div><div class="welcome-clock" id="welcomeClock">--:--:--</div></div><div class="scroll-cue">SWIPE</div></section>
+<section id="home"><video class="hero-img" autoplay muted loop playsinline poster="https://imageupload.io/f/WjiPAZEZ.jpg"><source src="https://drive.google.com/uc?id=1mJVT2pfhsjyD6I2qxnrPhrjfJAzsGoxKS&export=download" type="video/mp4"></video><div class="hero-shade"></div><div class="welcome-glass"><div class="welcome-text">WELCOME</div><div class="welcome-clock" id="welcomeClock">--:--:--</div></div><div class="scroll-cue">SWIPE</div></section>
 <section id="command" class="panel">
 <div class="cmd-card reveal"><div class="cmd-hello">Welcome back</div><div class="cmd-name" id="uname">Commander</div><div class="cmd-clock" id="clock">--:--:--</div><div class="cmd-status"><i></i>AGENT READY</div></div>
 <div class="agent-box reveal"><div class="agent-title">Autonomous Agent</div><div class="agent-sub">Give me a website and a mission. I will open it, look at the pages, click through the steps and report back.</div><div class="searchBox" role="search"><input class="searchInput" id="siteUrl" type="url" aria-label="Website or GitHub repository URL" placeholder="Search website or GitHub repo"><button class="searchButton" type="button" id="grapeBtn" aria-label="Focus website search"><span class="grape-ring"><span class="grape">🍇</span></span></button></div><textarea class="field" id="taskText" placeholder="Example: Go to this repo, inspect the code and summarize what it does..."></textarea><button class="run-btn" id="runBtn" type="button">Run Agent</button><div class="agent-result" id="agentResult"></div></div>
 <div class="grid reveal"><a class="tile" id="tile-composio" href="https://dashboard.composio.dev/">Composio<small>AI dashboard</small></a><a class="tile" href="https://github.com/azhwan609">GitHub<small>my repositories</small></a><a class="tile" href="https://www.instagram.com/accounts/login/">Instagram<small>open account</small></a><a class="tile" href="https://www.google.com/">Google<small>fast search</small></a></div>
 </section>
 <section id="composio" class="panel"><div class="cmd-card reveal"><div class="cmd-hello">Shared Workspace</div><div class="cmd-name">Ready Environment</div><div class="agent-sub">Signed in with Telegram. No Google, Composio or site login is needed on this phone. Tools run ready on the server.</div><div class="cmd-status"><i></i><span id="readyLoginText">Checking Telegram sign-in...</span></div><div class="ready-list" id="readyList"><div class="ready-item"><b>Loading...</b><span>Preparing your ready environment.</span></div></div><button class="run-btn" id="refreshReady" type="button">Refresh status</button><button class="run-btn" id="openAgentFromReady" type="button" style="background:#20201e;box-shadow:none;border:1px solid #343431">Open Agent</button><div class="tool-grid"><button class="tool-btn" type="button" data-site="https://dashboard.composio.dev/">Composio<small>via Agent - no login here</small></button><button class="tool-btn" type="button" data-site="https://www.google.com/">Google<small>via Agent</small></button><button class="tool-btn" type="button" data-site="https://www.instagram.com/">Instagram<small>via Agent</small></button><button class="tool-btn" type="button" data-site="https://github.com/">GitHub<small>via Agent</small></button></div></div><a class="glass-btn reveal" id="go" href="https://dashboard.composio.dev/">Owner Dashboard</a><div class="hint reveal">Owner only - admin login</div></section>
-<section id="instagram" class="panel panel-insta"><div class="logo-wrap reveal"><img class="logo" src="https://imageupload.io/f/BCBmg41P.jpg" alt="Instagram"></div><a class="glass-btn reveal" id="go-insta" href="https://www.instagram.com/accounts/login/">instagram</a><div class="hint reveal">Tap to open</div></section>
+<section id="instagram" class="panel panel-insta"><div class="logo-wrap reveal"><img class="logo" src="https://imageupload.io/f/BCBmg41P.jpg" alt="Instagram"></div><div class="uv-stage reveal">
+  <div class="uv-light-button">
+    <button class="uv-bt" id="uv-toggle-btn-ig" aria-pressed="false">
+      <div class="uv-light-holder">
+        <div class="uv-dot"></div>
+        <div class="uv-light"></div>
+      </div>
+      <div class="uv-button-holder">
+        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+          <defs>
+            <linearGradient id="uv-ig-grad" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#FEDA77"></stop>
+              <stop offset="22%" stop-color="#F58529"></stop>
+              <stop offset="50%" stop-color="#DD2A7B"></stop>
+              <stop offset="78%" stop-color="#8134AF"></stop>
+              <stop offset="100%" stop-color="#515BD4"></stop>
+            </linearGradient>
+            <path id="uv-ig-path" d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"></path>
+          </defs>
+          <use href="#uv-ig-path"></use>
+          <use href="#uv-ig-path" class="uv-ig-fill" fill="url(#uv-ig-grad)"></use>
+        </svg>
+        <p data-text="Instagram">Instagram</p>
+      </div>
+    </button>
+  </div>
+</div></section>
 </main>
 <script>
 (function(){
@@ -90,6 +132,13 @@ document.body.classList.add('ready');
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)en.target.classList.add('visible');});},{threshold:.22});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 })();
+</script>
+<script>
+  var uvBtnIg = document.getElementById('uv-toggle-btn-ig');
+  uvBtnIg.addEventListener('click', function () {
+    var on = uvBtnIg.classList.toggle('uv-on');
+    uvBtnIg.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
 </script>
 </body>
 </html>
