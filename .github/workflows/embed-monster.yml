@@ -1,0 +1,39 @@
+name: Embed monster in panel
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/embed-monster.yml
+permissions:
+  contents: write
+jobs:
+  embed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point panel tunnel to Cloudflare monster
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          p = pathlib.Path('backend/web.html')
+          web = p.read_text()
+          monster = 'https://shiwa-monster.lawuwiyefap76.workers.dev'
+          if monster not in web:
+              old = "'/go?u='+encodeURIComponent(target)"
+              new = "'" + monster + "/go?u='+encodeURIComponent(target)+'&k=shiwa-panel-7f3a9c'"
+              if old not in web: sys.exit('panelOpen tunnel string not found')
+              web = web.replace(old, new, 1)
+              add = "<script>/* SHIWA_MONSTER */(function(){var M='" + monster + "';try{var l=document.createElement('link');l.rel='preconnect';l.href=M;document.head.appendChild(l);}catch(e){}function warm(){try{fetch(M+'/health',{cache:'no-store'}).catch(function(){})}catch(e){}}warm();setInterval(function(){if(!document.hidden)warm();},240000);document.addEventListener('pointerdown',function(e){var a=e.target&&e.target.closest?e.target.closest('a.app,a.app-site-link'):null;if(!a)return;var h=a.getAttribute('href');if(h&&/^https?:\\/\\//i.test(h)){try{fetch(M+'/go?u='+encodeURIComponent(h)+'&k=shiwa-panel-7f3a9c').catch(function(){})}catch(_){}}},true);})();</script>"
+              if '</body>' in web: web = web.replace('</body>', add + '</body>', 1)
+              else: web += add
+              p.write_text(web)
+          assert monster in p.read_text()
+          assert 'SHIWA_MONSTER' in p.read_text()
+          print('monster embedded')
+          PY
+      - name: Commit panel monster
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/web.html
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "feat: route panel tunnel through Cloudflare monster edge proxy" && git push; fi
