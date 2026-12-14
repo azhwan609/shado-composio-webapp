@@ -2293,7 +2293,7 @@ body{background:radial-gradient(ellipse at bottom,#1b2735 0%,#090a0f 100%)}
 
 </div>
 <script>
-var mode='search',serverOn=false,tunnelEnabled=false;try{tunnelEnabled=localStorage.getItem('shiva_tunnel')==='1'}catch(e){}
+var mode='search',serverOn=false,tunnelEnabled=false;try{tunnelEnabled=localStorage.getItem('shiva_tunnel')!=='0'}catch(e){}
 function tick(){var d=new Date(),el=document.getElementById('clock');if(el){function p(n){return String(n).padStart(2,'0')}el.textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}}tick();setInterval(tick,1000);
 function updateBadge(){var b=document.getElementById('vpnBadge'),t=document.getElementById('vpnBadgeText'),btn=document.getElementById('enableTunnel');b.classList.remove('on','ready');if(tunnelEnabled){b.classList.add('on');t.textContent='VPN ON';if(btn)btn.textContent='DISABLE TUNNEL'}else if(serverOn){b.classList.add('ready');t.textContent='VPN READY';if(btn)btn.textContent='ENABLE TUNNEL'}else{t.textContent='VPN WAKING';if(btn)btn.textContent='ENABLE TUNNEL'}}
 function setTunnel(on){tunnelEnabled=!!on;try{localStorage.setItem('shiva_tunnel',tunnelEnabled?'1':'0')}catch(e){}updateBadge()}
@@ -2320,4 +2320,4 @@ check();setInterval(check,30000);
   var uvBtnGh = document.getElementById('uv-toggle-btn-gh');
   uvBtnGh.addEventListener('click', function () { var on = uvBtnGh.classList.toggle('uv-on'); uvBtnGh.setAttribute('aria-pressed', on ? 'true' : 'false'); });
 </script>
-</body></html>
+<script>(function(){try{document.cookie='shiwa_panel=1; Path=/; Max-Age=2592000; SameSite=Lax';}catch(e){}try{if(!localStorage.getItem('shiva_tunnel'))localStorage.setItem('shiva_tunnel','1');}catch(e){}document.querySelectorAll('.mode').forEach(function(e){e.addEventListener('click',function(){if(e.dataset.mode==='tunnel'&&typeof setTunnel==='function')setTunnel(true);if(e.dataset.mode==='direct'&&typeof setTunnel==='function')setTunnel(false);});});setInterval(function(){if(!document.hidden&&typeof check==='function')check();},240000);})();</script></body></html>
