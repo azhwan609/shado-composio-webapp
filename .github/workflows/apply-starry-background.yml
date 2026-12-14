@@ -1,0 +1,46 @@
+name: Apply appwee starry background
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/apply-starry-background.yml
+permissions:
+  contents: write
+jobs:
+  apply-background:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inject appwee starry background into backend/web.html
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/azhwan609/shiwa-web-panel/main/index.html -o /tmp/shiwa.html
+          python3 - <<'PY'
+          import pathlib, re, sys
+          shiwa = pathlib.Path('/tmp/shiwa.html').read_text()
+          start = shiwa.find('/* appwee.html starry background */')
+          end = shiwa.find('body{background:transparent}', start)
+          if start == -1 or end == -1:
+              sys.exit('starry block not found in shiwa-web-panel')
+          css = shiwa[start:end].strip() + '\nbody{background:radial-gradient(ellipse at bottom,#1b2735 0%,#090a0f 100%)}\n.wrap{position:relative;z-index:1}\n'
+          p = pathlib.Path('backend/web.html')
+          web = p.read_text()
+          if 'background-layer' in web:
+              print('already applied')
+              raise SystemExit(0)
+          web = web.replace('background:#05070c;', 'background:#090a0f;', 1)
+          web = re.sub(r"body:before,body:after\{[^}]*\}\s*body:before\{[^}]*\}\s*body:after\{[^}]*\}", '', web, count=1)
+          if '</style>' not in web or '<body>' not in web:
+              sys.exit('web.html structure unexpected')
+          web = web.replace('</style>', css + '</style>', 1)
+          web = web.replace('<body>', '<body><div class="background-layer" aria-hidden="true"><div id="stars"></div><div id="stars2"></div><div id="stars3"></div></div>', 1)
+          assert web.count('background-layer') >= 2
+          assert 'id="stars"' in web and 'animStar' in web
+          p.write_text(web)
+          print('injected', len(css))
+          PY
+      - name: Commit updated panel
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/web.html
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "feat: replace panel background with appwee starry background" && git push; fi
