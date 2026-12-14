@@ -1,0 +1,59 @@
+name: Add in-panel browser
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/inpanel-browser.yml
+permissions:
+  contents: write
+jobs:
+  inpanel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Transform panel
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          p = pathlib.Path("backend/web.html")
+          web = p.read_text()
+          if "panelBrowser" not in web:
+              css = ".panel-browser{padding:10px;margin-top:16px}.pb-bar{display:flex;align-items:center;gap:8px;padding:6px 6px 10px}.pb-btn{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:18px;cursor:pointer}.pb-current{flex:1;text-align:center;font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#panelBrowser{width:100%;height:68dvh;border:0;border-radius:16px;background:#fff;display:block}.panel-browser:fullscreen{padding:8px;background:#05070c}.panel-browser:fullscreen #panelBrowser{height:calc(100dvh - 66px)}"
+              if "</style>" not in web: sys.exit("style missing")
+              web = web.replace("</style>", css + "</style>", 1)
+              viewer = '<section class="glass panel-browser" id="panelBrowserWrap"><div class="pb-bar"><button class="pb-btn" id="pbBack" type="button" aria-label="Back">&#8249;</button><button class="pb-btn" id="pbFwd" type="button" aria-label="Forward">&#8250;</button><button class="pb-btn" id="pbReload" type="button" aria-label="Reload">&#10227;</button><span class="pb-current" id="pbCurrent">STARTPAGE</span><button class="pb-btn" id="pbFull" type="button" aria-label="Fullscreen">&#9974;</button></div><iframe id="panelBrowser" title="Panel Browser" src="https://www.startpage.com" referrerpolicy="no-referrer" allow="clipboard-write; fullscreen"></iframe></section>'
+              marker = '<section class="glass" id="apps">'
+              if marker not in web: sys.exit("apps marker missing")
+              web = web.replace(marker, viewer + marker, 1)
+          start = web.find("function panelOpen(url)")
+          if start != -1 and "loadInPanel" not in web:
+              endmark = "document.getElementById('omni')"
+              end = web.find(endmark, start)
+              if end == -1: sys.exit("omni marker missing")
+              newfn = "var MONSTER='https://shiwa-monster.lawuwiyefap76.workers.dev',PANEL_KEY='shiwa-panel-7f3a9c';function tunnelUrl(target){return MONSTER+'/go?u='+encodeURIComponent(target)+'&k='+PANEL_KEY;}function loadInPanel(url,label){var f=document.getElementById('panelBrowser');if(!f){window.location.assign(url);return;}var cur=document.getElementById('pbCurrent');f.src=url;if(cur)cur.textContent=(label||url).replace(/^https?:\\/\\//i,'').slice(0,42);var w=document.getElementById('panelBrowserWrap');if(w)w.scrollIntoView({behavior:'smooth',block:'start'});}function panelOpen(url){if(!url)return;var target=/^https?:\\/\\//i.test(url)?url:(url.charAt(0)==='/'?location.origin+url:'https://'+url);if(/^https?:\\/\\/(www\\.)?startpage\\.com/i.test(target)){loadInPanel(target,'STARTPAGE');return;}loadInPanel(tunnelEnabled&&/^https?:\\/\\//i.test(target)?tunnelUrl(target):target,target);} "
+              web = web[:start] + newfn + web[end:]
+          web = web.replace("'https://search.tiago.zip/?q='+encodeURIComponent(v)", "'https://www.startpage.com/sp/search?query='+encodeURIComponent(v)")
+          web = web.replace(">TIAGO SEARCH<", ">STARTPAGE<")
+          web = web.replace(">TIAGO SEARCH<", ">STARTPAGE<")
+          web = web.replace("?TIAGO SEARCH", "?STARTPAGE")
+          web = web.replace("'TIAGO'", "'STARTPAGE'")
+          web = web.replace(":'TIAGO':", ":'STARTPAGE':")
+          web = web.replace("'TIAGO':", "'STARTPAGE':")
+          web = web.replace("?'TIAGO':", "?'STARTPAGE':")
+          web = web.replace("https://search.tiago.zip", "https://www.startpage.com")
+          web = web.replace("https://www.instagram.com/accounts/login/", "https://www.instagram.com/")
+          if "INPANEL_BROWSER" not in web:
+              add = "<script>/* INPANEL_BROWSER */(function(){var f=document.getElementById('panelBrowser');if(!f)return;function goBack(){try{f.contentWindow.history.back();}catch(e){}}function goFwd(){try{f.contentWindow.history.forward();}catch(e){}}function reload(){try{f.contentWindow.location.reload();}catch(e){var s=f.getAttribute('src');f.setAttribute('src',s);}}var b=document.getElementById('pbBack'),w=document.getElementById('pbFwd'),r=document.getElementById('pbReload'),u=document.getElementById('pbFull');if(b)b.addEventListener('click',goBack);if(w)w.addEventListener('click',goFwd);if(r)r.addEventListener('click',reload);if(u)u.addEventListener('click',function(){var el=document.getElementById('panelBrowserWrap');if(el&&el.requestFullscreen)el.requestFullscreen().catch(function(){});});})();</script>"
+              if "</body>" in web: web = web.replace("</body>", add + "</body>", 1)
+              else: web += add
+          p.write_text(web)
+          assert "panelBrowser" in web and "loadInPanel" in web and "startpage.com/sp/search" in web
+          assert "instagram.com/accounts/login" not in web
+          print("inpanel transformed", len(web))
+          PY
+      - name: Commit in-panel browser
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/web.html
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "feat: open all panel sites in in-panel Startpage browser" && git push; fi
