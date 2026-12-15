@@ -2272,7 +2272,462 @@ footer{text-align:center;margin-top:30px;font-size:9px;letter-spacing:.4em;color
     }
 body{background:radial-gradient(ellipse at bottom,#1b2735 0%,#090a0f 100%)}
 .wrap{position:relative;z-index:1}
-.panel-browser{padding:10px;margin-top:16px}.pb-bar{display:flex;align-items:center;gap:8px;padding:6px 6px 10px}.pb-btn{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:18px;cursor:pointer}.pb-current{flex:1;text-align:center;font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#panelBrowser{width:100%;height:68dvh;border:0;border-radius:16px;background:#fff;display:block}.panel-browser:fullscreen{padding:8px;background:#05070c}.panel-browser:fullscreen #panelBrowser{height:calc(100dvh - 66px)}.recent{display:flex;align-items:center;gap:8px;margin-top:10px;padding:2px 2px 4px;overflow-x:auto;scrollbar-width:none}.recent[hidden]{display:none}.recent::-webkit-scrollbar{display:none}.recent-label{flex:none;font-size:9.5px;font-weight:900;letter-spacing:.18em;color:var(--muted)}.recent-chip{flex:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#e8ecf5;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit}.recent-chip:active{transform:scale(.96)}.recent-clear{color:#9aa6bd;border-style:dashed}</style></head><body><div class="background-layer" aria-hidden="true"><div id="stars"></div><div id="stars2"></div><div id="stars3"></div></div><div class="wrap">
+.panel-browser{padding:10px;margin-top:16px}.pb-bar{display:flex;align-items:center;gap:8px;padding:6px 6px 10px}.pb-btn{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:18px;cursor:pointer}.pb-current{flex:1;text-align:center;font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#panelBrowser{width:100%;height:68dvh;border:0;border-radius:16px;background:#fff;display:block}.panel-browser:fullscreen{padding:8px;background:#05070c}.panel-browser:fullscreen #panelBrowser{height:calc(100dvh - 66px)}.recent{display:flex;align-items:center;gap:8px;margin-top:10px;padding:2px 2px 4px;overflow-x:auto;scrollbar-width:none}.recent[hidden]{display:none}.recent::-webkit-scrollbar{display:none}.recent-label{flex:none;font-size:9.5px;font-weight:900;letter-spacing:.18em;color:var(--muted)}.recent-chip{flex:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#e8ecf5;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit}.recent-chip:active{transform:scale(.96)}.recent-clear{color:#9aa6bd;border-style:dashed}
+/* ==== VPN card stage (uiverse) ==== */
+
+    body{margin:0}
+
+    .kind-eel-page {
+      min-height: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .kind-eel-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      width: 190px;
+      height: 190px;
+    }
+
+    .kind-eel-ring {
+      width: 190px;
+      height: 190px;
+      border: 1px solid transparent;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .kind-eel-ring:nth-child(1) {
+      border-bottom: 8px solid rgb(255, 141, 249);
+      transform: rotateX(50deg) rotateZ(110deg);
+    }
+
+    .kind-eel-ring:nth-child(2) {
+      border-bottom: 8px solid rgb(255, 65, 106);
+      transform: rotateX(20deg) rotateY(50deg) rotateZ(210deg);
+    }
+
+    .kind-eel-ring:nth-child(3) {
+      border-bottom: 8px solid rgb(0, 255, 255);
+      transform: rotateX(40deg) rotateY(130deg) rotateZ(60deg);
+    }
+
+    .kind-eel-ring:nth-child(4) {
+      border-bottom: 8px solid rgb(252, 183, 55);
+      transform: rotateX(70deg) rotateZ(75deg);
+    }
+
+
+    /* Glossy white VPN label: fixed in the center, gentle pulse (no fading) */
+    .kind-eel-label {
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      margin: 0;
+      transform: translate(-50%, -50%);
+      font-family: "Orbitron", "Segoe UI", Arial, sans-serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      /* Balances the trailing letter-spacing so the text is truly centred */
+      padding-left: 0.15em;
+      line-height: 1;
+      white-space: nowrap;
+      text-transform: uppercase;
+      color: #9ca4b3;
+      text-shadow: none;
+      animation: kind-eel-pulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes kind-eel-pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50%      { transform: translate(-50%, -50%) scale(1.06); }
+    }
+
+    @keyframes kind-eel-rotate1 {
+      from { transform: rotateX(50deg) rotateZ(110deg); }
+      to   { transform: rotateX(50deg) rotateZ(470deg); }
+    }
+
+    @keyframes kind-eel-rotate2 {
+      from { transform: rotateX(20deg) rotateY(50deg) rotateZ(20deg); }
+      to   { transform: rotateX(20deg) rotateY(50deg) rotateZ(380deg); }
+    }
+
+    @keyframes kind-eel-rotate3 {
+      from { transform: rotateX(40deg) rotateY(130deg) rotateZ(450deg); }
+      to   { transform: rotateX(40deg) rotateY(130deg) rotateZ(90deg); }
+    }
+
+    @keyframes kind-eel-rotate4 {
+      from { transform: rotateX(70deg) rotateZ(270deg); }
+      to   { transform: rotateX(70deg) rotateZ(630deg); }
+    }
+
+    /* ===== Small spaceship + ghost above the VPN text (scoped) ===== */
+    .kind-eel-ship-wrap {
+      position: absolute;
+      top: 70%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Coloured light band that sweeps across the ship, passing over its body */
+    .kind-eel-ship {
+      position: relative;
+      display: inline-block;
+      width: 1.1em;
+      height: 1.3em;
+      vertical-align: baseline;
+      line-height: 0;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .kind-eel-ship-svg {
+      position: relative;
+      z-index: 1;
+    }
+
+    .kind-eel-ship::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -60%;
+      width: 55%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 95, 74, 0) 0%,
+        rgba(255, 95, 74, 0.9) 35%,
+        rgba(23, 227, 0, 0.9) 65%,
+        rgba(23, 227, 0, 0) 100%
+      );
+      z-index: -1;
+      pointer-events: none;
+      animation: none;
+    }
+
+    @keyframes kind-eel-sweep {
+      0%   { left: -60%; }
+      100% { left: 120%; }
+    }
+
+    .kind-eel-ship-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .kind-eel-ghost {
+      transform: translate(0px, -13px);
+      animation: none;
+    }
+
+    .kind-eel-ghost-svg {
+      display: block;
+      width: 32px;
+      height: auto;
+    }
+
+
+
+
+
+    @keyframes kind-eel-strobe {
+      0%   { opacity: 1; }
+      50%  { opacity: 0; }
+      51%  { opacity: 1; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes kind-eel-strobe-red {
+      0%, 50%, 100% { fill: rgb(255, 95, 74); }
+      25%, 75%      { fill: rgb(16, 53, 115); }
+    }
+
+    @keyframes kind-eel-strobe-green {
+      0%, 50%, 100% { fill: #17e300; }
+      25%, 75%      { fill: #17e300b4; }
+    }
+
+    /* ===== Moody owl card (Spacious74, scoped) placed behind the loader ===== */
+    .moody-owl-outer {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 250px;
+      height: 320px;
+      transform: translate(-50%, -50%);
+      border-radius: 10px;
+      padding: 1px;
+      background: radial-gradient(circle 230px at 0% 0%, #ffffff, #0c0d0d);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .moody-owl-dot {
+      width: 5px;
+      aspect-ratio: 1;
+      position: absolute;
+      background-color: #fff;
+      box-shadow: 0 0 10px #ffffff;
+      border-radius: 100px;
+      z-index: 2;
+      right: 10%;
+      top: 10%;
+    }
+
+    @keyframes moody-owl-move {
+      0%, 100% { top: 10%; right: 10%; }
+      25%      { top: 10%; right: calc(100% - 35px); }
+      50%      { top: calc(100% - 30px); right: calc(100% - 35px); }
+      75%      { top: calc(100% - 30px); right: 10%; }
+    }
+
+    .moody-owl-card {
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
+      border: solid 1px #202222;
+      background: radial-gradient(circle 280px at 0% 0%, #444444, #0c0d0d);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .moody-owl-ray {
+      width: 220px;
+      height: 45px;
+      border-radius: 100px;
+      position: absolute;
+      background-color: #c7c7c7;
+      opacity: 0.4;
+      box-shadow: 0 0 50px #fff;
+      filter: blur(10px);
+      transform-origin: 10%;
+      top: 0%;
+      left: 0;
+      transform: rotate(40deg);
+    }
+
+    .moody-owl-line {
+      width: 100%;
+      height: 1px;
+      position: absolute;
+      background-color: #2c2c2c;
+    }
+
+    .moody-owl-topl {
+      top: 10%;
+      background: linear-gradient(90deg, #888888 30%, #1d1f1f 70%);
+    }
+
+    .moody-owl-bottoml {
+      bottom: 10%;
+    }
+
+    .moody-owl-leftl {
+      left: 10%;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(180deg, #747474 30%, #222424 70%);
+    }
+
+    .moody-owl-rightl {
+      right: 10%;
+      width: 1px;
+      height: 100%;
+    }
+
+    /* ===== Two states: calm (default) and live (after pressing Connect) ===== */
+    .moody-live .moody-owl-dot {
+      animation: moody-owl-move 6s linear infinite;
+    }
+
+    .moody-live .kind-eel-ship::after {
+      animation: kind-eel-sweep 2.4s linear infinite;
+    }
+
+    .moody-live .kind-eel-strobe-led1 {
+      animation: kind-eel-strobe 0.5s infinite;
+    }
+
+    .moody-live .kind-eel-strobe-c1,
+    .moody-live .kind-eel-strobe-c2 {
+      animation: kind-eel-strobe-green 0.8s infinite;
+    }
+
+    .moody-live .kind-eel-strobe-c3 {
+      animation: kind-eel-strobe-red 0.8s infinite;
+      animation-delay: 3s;
+    }
+
+
+    /* Rotating rings around VPN: off by default, on while Connect is pressed */
+    .moody-live .kind-eel-ring:nth-child(1) { animation: kind-eel-rotate1 2s linear infinite; }
+    .moody-live .kind-eel-ring:nth-child(2) { animation: kind-eel-rotate2 2s linear infinite; }
+    .moody-live .kind-eel-ring:nth-child(3) { animation: kind-eel-rotate3 2s linear infinite; }
+    .moody-live .kind-eel-ring:nth-child(4) { animation: kind-eel-rotate4 2s linear infinite; }
+
+
+    /* ===== Toggle switch (JaydipPrajapati1910, scoped): below the card ===== */
+    .moody-owl-toggle {
+      position: absolute;
+      left: 50%;
+      bottom: -70px;
+      transform: translateX(-50%);
+      z-index: 3;
+      background-color: rgba(0, 0, 0, 0.2);
+      border-radius: 30px;
+      border: 4px solid rgba(58, 58, 58, 0.1);
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.5) inset;
+      height: 48px;
+      margin: 2px;
+      width: 120px;
+      user-select: none;
+      pointer-events: auto;
+    }
+
+    .moody-owl-toggle-check {
+      position: absolute;
+      visibility: hidden;
+      user-select: none;
+    }
+
+    .moody-owl-toggle-label {
+      pointer-events: auto;
+      cursor: pointer;
+      display: block;
+      height: 42px;
+      text-indent: -9999px;
+      width: 115px;
+      user-select: none;
+    }
+
+    .moody-owl-toggle-label:before {
+      background: #fff;
+      background: -webkit-radial-gradient(45%, circle, rgb(255, 58, 58) 0%, rgb(255, 113, 113) 100%);
+      border-radius: 10px;
+      border: 1px solid #742323;
+      box-shadow: 0 2px 5px rgba(255, 67, 48, 0.6), 0 0 5px rgba(255, 159, 109, 0.5) inset;
+      content: "";
+      display: block;
+      height: 10px;
+      left: -20%;
+      position: absolute;
+      top: 16px;
+      transition: all 0.2s;
+      width: 10px;
+      z-index: 12;
+      user-select: none;
+    }
+
+    .moody-owl-toggle-label:after {
+      background: #fff;
+      background: -moz-radial-gradient(45%, circle, rgba(60, 60, 60, 0.6) 0%, rgba(151, 151, 151, 0.6) 100%);
+      border-radius: 10px;
+      border: 1px solid #111;
+      box-shadow: 0 2px 5px rgba(20, 20, 20, 0.5);
+      content: "";
+      display: block;
+      height: 10px;
+      right: -20%;
+      position: absolute;
+      top: 16px;
+      transition: all 0.2s;
+      width: 10px;
+      z-index: 12;
+      user-select: none;
+    }
+
+    .moody-owl-toggle-label span {
+      background: linear-gradient(#4f4f4f, #2b2b2b);
+      border-radius: 30px;
+      border: 1px solid #1a1a1a;
+      box-shadow: 0 0 4px rgba(0, 0, 0, 0.5), 0 1px 1px rgba(255, 255, 255, 0.1) inset, 0 -2px 0 rgba(0, 0, 0, 0.2) inset;
+      display: block;
+      height: 38px;
+      left: 1px;
+      position: absolute;
+      top: 1px;
+      transition: all 0.2s linear;
+      width: 53px;
+      user-select: none;
+    }
+
+    .moody-owl-toggle-label span:before {
+      background: linear-gradient(left, rgba(48, 48, 48, 0.4), rgba(34, 34, 34, 0.4));
+      border-radius: 30px 10px 10px 30px;
+      box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2) inset;
+      content: "";
+      display: block;
+      height: 33px;
+      left: 2px;
+      position: absolute;
+      top: 2px;
+      width: 21px;
+      user-select: none;
+    }
+
+    .moody-owl-toggle-label span:after {
+      background: -webkit-linear-gradient(right, rgba(48, 48, 48, 0.4), rgba(34, 34, 34, 0.4));
+      border-radius: 10px 30px 30px 10px;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2) inset;
+      content: "";
+      display: block;
+      height: 33px;
+      position: absolute;
+      right: 2px;
+      top: 2px;
+      width: 21px;
+      user-select: none;
+    }
+
+    .moody-owl-toggle-check:checked + .moody-owl-toggle-label span {
+      left: 59px;
+    }
+
+    .moody-owl-toggle-check:checked + .moody-owl-toggle-label:before {
+      background: -webkit-radial-gradient(45%, circle, rgba(60, 60, 60, 0.6) 0%, rgba(151, 151, 151, 0.6) 100%);
+      border: 1px solid #111;
+      box-shadow: 0 2px 5px rgba(20, 20, 20, 0.5);
+      user-select: none;
+    }
+
+    .moody-owl-toggle-check:checked + .moody-owl-toggle-label:after {
+      background: -webkit-radial-gradient(45%, circle, lightgreen 0%, lightgreen 100%);
+      border: 1px solid #004562;
+      box-shadow: 0 2px 5px green, 0 0 5px green inset;
+      user-select: none;
+    }
+
+    /* Thin circle over the card using the three ring colours as a gradient (static) */
+    .moody-owl-gradient-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 212px;
+      height: 212px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgb(255, 141, 249), rgb(255, 65, 106), rgb(0, 255, 255), rgb(255, 141, 249));
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+              mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+      z-index: 2;
+      pointer-events: none;
+    }
+  .vpn-stage{position:relative;height:360px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0}.vpn-stage .kind-eel-page{min-height:0;height:100%;padding:0;display:flex;align-items:center;justify-content:center;background:transparent}.vpn-stage .kind-eel-container{transform:scale(.78);transform-origin:center center}@media (max-width:400px){.vpn-stage{height:336px}.vpn-stage .kind-eel-container{transform:scale(.72)}}
+</style></head><body><div class="background-layer" aria-hidden="true"><div id="stars"></div><div id="stars2"></div><div id="stars3"></div></div><div class="wrap">
 <nav><div class="logo"><b>SHIWA</b></div><a href="#home">HOME</a><a href="#browser">BROWSER</a><a href="#apps">APPS</a><a href="#vpn">VPN</a><i class="dot" id="navDot"></i></nav>
 <div class="vpnbar"><div class="vpn-badge" id="vpnBadge"><i></i><span id="vpnBadgeText">VPN CHECKING</span></div></div>
 <section class="hero" id="home"></section>
@@ -2290,14 +2745,88 @@ body{background:radial-gradient(ellipse at bottom,#1b2735 0%,#090a0f 100%)}
 
 
 </div></section>
-<section class="glass" id="vpn"><div class="label">SHIWA TUNNEL</div><div class="vpn"><div class="ring" id="ring">···</div><div><h3 id="vpnTitle">CONNECTING</h3><div class="meta" id="vpnMeta">SERVER · FRANKFURT<br>PING · —</div><div class="row"><button class="btn solid" id="enableTunnel" type="button">ENABLE TUNNEL</button><button class="btn" id="recheck" type="button">RECHECK</button></div></div></div></section>
+<section class="glass" id="vpn"><div class="vpn-stage" id="vpnStage"><div class="kind-eel-page">
+    <div class="kind-eel-container">
+      <div class="moody-owl-outer">
+        <div class="moody-owl-dot"></div>
+        <div class="moody-owl-gradient-ring"></div>
+        <div class="moody-owl-card">
+          <div class="moody-owl-ray"></div>
+          <div class="moody-owl-line moody-owl-topl"></div>
+          <div class="moody-owl-line moody-owl-leftl"></div>
+          <div class="moody-owl-line moody-owl-bottoml"></div>
+          <div class="moody-owl-line moody-owl-rightl"></div>
+        </div>
+        <div class="moody-owl-toggle">
+          <input class="moody-owl-toggle-check" id="moodyOwlToggle" type="checkbox">
+          <label class="moody-owl-toggle-label" for="moodyOwlToggle">
+            Check
+            <span></span>
+          </label>
+        </div>
+      </div>
+      <div class="kind-eel-ring"></div>
+      <div class="kind-eel-ring"></div>
+      <div class="kind-eel-ring"></div>
+      <div class="kind-eel-ring"></div>
+
+      <span class="kind-eel-label">V<span class="kind-eel-ship"><svg class="kind-eel-ship-svg" viewBox="0 0 74 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 76.5L72 57V69.8615C72 70.5673 71.628 71.2209 71.0211 71.5812L40 90V76.5Z" fill="#396CAA"></path>
+          <path d="M34 75.7077L2 57V69.8615C2 70.5673 2.37203 71.2209 2.97892 71.5812L34 90V75.7077Z" fill="#396DAC"></path>
+          <path d="M34 76.5H40V90H34V76.5Z" fill="#396CAA"></path>
+          <path d="M3.27905 55.593L35.2806 37.5438C36.3478 36.9419 37.6522 36.9419 38.7194 37.5438L70.721 55.593C71.7294 56.1618 71.7406 57.6102 70.7411 58.1945L39.2712 76.593C37.8682 77.4133 36.1318 77.4133 34.7288 76.593L3.25887 58.1945C2.25937 57.6102 2.27061 56.1618 3.27905 55.593Z" fill="#163C79" stroke="#396CAA"></path>
+          <path d="M40 79L72 60V70.4001C72 71.1151 71.6183 71.7758 70.9987 72.1329L40 90V79Z" fill="#173D7A"></path>
+          <path d="M34 79L3 61V71.5751L34 90V79Z" fill="#0665B2"></path>
+          <path class="kind-eel-strobe-c1" d="M58 72.5L60.5 71V74L58 75.5V72.5Z" fill="#FF715E"></path>
+          <path class="kind-eel-strobe-c2" d="M63 69.5L65.5 68V71L63 72.5V69.5Z" fill="#17e300b4"></path>
+          <path d="M68 66.5L70.5 65V68L68 69.5V66.5Z" fill="#FF715E"></path>
+          <path d="M40 58.5L72 39V51.8615C72 52.5673 71.628 53.2209 71.0211 53.5812L40 72V58.5Z" fill="#396CAA"></path>
+          <path d="M34 57.7077L2 39V51.8615C2 52.5673 2.37203 53.2209 2.97892 53.5812L34 72V57.7077Z" fill="#396DAC"></path>
+          <path d="M34 58.5H40V72H34V58.5Z" fill="#396CAA"></path>
+          <path d="M3.27905 37.593L35.2806 19.5438C36.3478 18.9419 37.6522 18.9419 38.7194 19.5438L70.721 37.593C71.7294 38.1618 71.7406 39.6102 70.7411 40.1945L39.2712 58.593C37.8682 59.4133 36.1318 59.4133 34.7288 58.593L3.25887 40.1945C2.25937 39.6102 2.27061 38.1618 3.27905 37.593Z" fill="#163C79" stroke="#396CAA"></path>
+          <path d="M40 61L72 42V52.4001C72 53.1151 71.6183 53.7758 70.9987 54.1329L40 72V61Z" fill="#173D7A"></path>
+          <path d="M34 61L3 43V53.5751L34 72V61Z" fill="#0665B2"></path>
+          <path d="M58 54.5L60.5 53V56L58 57.5V54.5Z" fill="#FF715E"></path>
+          <path d="M63 51.5L65.5 50V53L63 54.5V51.5Z" fill="black"></path>
+          <path class="kind-eel-strobe-c1" d="M63 51.5L65.5 50V53L63 54.5V51.5Z" fill="#FF715E"></path>
+          <path d="M68 48.5L70.5 47V50L68 51.5V48.5Z" fill="#FF715E"></path>
+          <path d="M40 40.5L72 21V33.8615C72 34.5673 71.628 35.2209 71.0211 35.5812L40 54V40.5Z" fill="#396CAA"></path>
+          <path d="M34 39.7077L2 21V33.8615C2 34.5673 2.37203 35.2209 2.97892 35.5812L34 54V39.7077Z" fill="#396DAC"></path>
+          <path d="M34 40.5H40V54H34V40.5Z" fill="#396CAA"></path>
+          <path d="M3.27905 19.593L35.2806 1.54381C36.3478 0.941872 37.6522 0.941872 38.7194 1.54381L70.721 19.593C71.7294 20.1618 71.7406 21.6102 70.7411 22.1945L39.2712 40.593C37.8682 41.4133 36.1318 41.4133 34.7288 40.593L3.25887 22.1945C2.25937 21.6102 2.27061 20.1618 3.27905 19.593Z" fill="#124E89" stroke="#396CAA"></path>
+          <path d="M40 43L72 24V34.4001C72 35.1151 71.6183 35.7758 70.9987 36.1329L40 54V43Z" fill="#173D7A"></path>
+          <path d="M34 43L3 25V35.5751L34 54V43Z" fill="#0665B2"></path>
+          <path d="M68 30.5L70.5 29V32L68 33.5V30.5Z" fill="#FF715E"></path>
+          <path class="kind-eel-strobe-c3" d="M58 36.5L60.5 35V38L58 39.5V36.5Z" fill="#FF715E"></path>
+          <path d="M63 33.5L65.5 32V35L63 36.5V33.5Z" fill="#FF715E"></path>
+          <path d="M20.1902 22.0719C18.8101 21.3026 18.8252 19.3119 20.2168 18.5636L36.1054 10.0189C37.2884 9.3827 38.7116 9.3827 39.8946 10.0189L55.7832 18.5636C57.1748 19.3119 57.1899 21.3026 55.8098 22.0719L40.4345 30.6429C38.9211 31.4865 37.0789 31.4865 35.5655 30.6429L20.1902 22.0719Z" fill="#396CAA"></path>
+          <path d="M11 52.755C11 51.9801 11.8432 51.4997 12.5098 51.8947L23.5196 58.419C24.1273 58.7792 24.5 59.4332 24.5 60.1396V60.245C24.5 61.0199 23.6568 61.5003 22.9902 61.1053L11.9804 54.581C11.3727 54.2208 11 53.5668 11 52.8604V52.755Z" fill="#396CAA"></path>
+          <mask id="kind-eel-mask0" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="11" y="51" width="14" height="11">
+            <path d="M11 52.755C11 51.9801 11.8432 51.4997 12.5098 51.8947L23.5196 58.419C24.1273 58.7792 24.5 59.4332 24.5 60.1396V60.245C24.5 61.0199 23.6568 61.5003 22.9902 61.1053L11.9804 54.581C11.3727 54.2208 11 53.5668 11 52.8604V52.755Z" fill="#396CAA"></path>
+          </mask>
+          <g mask="url(#kind-eel-mask0)">
+            <path d="M11.5 52.7417C11.5 51.9803 12.3349 51.5138 12.9833 51.9128L23.5482 58.4143C24.1397 58.7783 24.5 59.4231 24.5 60.1176V61.5L12.4598 54.4195C11.8651 54.0698 11.5 53.4315 11.5 52.7417V52.7417Z" fill="#163874"></path>
+          </g>
+          <mask id="kind-eel-mask1" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="19" y="9" width="38" height="23">
+            <path d="M20.1902 22.0719C18.8101 21.3026 18.8252 19.3119 20.2168 18.5636L36.1054 10.0189C37.2884 9.3827 38.7116 9.3827 39.8946 10.0189L55.7832 18.5636C57.1748 19.3119 57.1899 21.3026 55.8098 22.0719L40.4345 30.6429C38.9211 31.4865 37.0789 31.4865 35.5655 30.6429L20.1902 22.0719Z" fill="#396CAA"></path>
+          </mask>
+          <g mask="url(#kind-eel-mask1)">
+            <path d="M18 21.3115L36.167 11.9451C37.3171 11.3521 38.6829 11.3521 39.833 11.9451L58 21.3115L40.3567 30.7405C38.8841 31.5275 37.1159 31.5275 35.6433 30.7405L18 21.3115Z" fill="#173D7A"></path>
+          </g>
+          <path d="M37.447 21.565L35 19.9799L37.6941 18.66L40.141 20.245L37.447 21.565Z" fill="#FF715E"></path>
+          <path d="M48.9738 30.8646L47.0741 29.7745L49.1792 28.684L51.0789 29.7741L48.9738 30.8646Z" fill="#173E7B"></path>
+          <path d="M52.0661 29.0093L50.1635 27.9242L52.2657 26.8282L54.1682 27.9133L52.0661 29.0093Z" fill="#173E7B"></path>
+          <path class="kind-eel-strobe-led1" d="M55.1521 27.1464L53.2538 26.054L55.3602 24.9661L57.2585 26.0586L55.1521 27.1464Z" fill="#3A6DAB"></path>
+        </svg></span>N</span>
+    </div>
+  </div></div></section>
 
 </div>
 <script>
 var mode='search',serverOn=false,tunnelEnabled=false;try{tunnelEnabled=localStorage.getItem('shiva_tunnel')!=='0'}catch(e){}
 function tick(){var d=new Date(),el=document.getElementById('clock');if(el){function p(n){return String(n).padStart(2,'0')}el.textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}}tick();setInterval(tick,1000);
 function updateBadge(){var b=document.getElementById('vpnBadge'),t=document.getElementById('vpnBadgeText'),btn=document.getElementById('enableTunnel');b.classList.remove('on','ready');if(tunnelEnabled){b.classList.add('on');t.textContent='VPN ON';if(btn)btn.textContent='DISABLE TUNNEL'}else if(serverOn){b.classList.add('ready');t.textContent='VPN READY';if(btn)btn.textContent='ENABLE TUNNEL'}else{t.textContent='VPN WAKING';if(btn)btn.textContent='ENABLE TUNNEL'}}
-function setTunnel(on){tunnelEnabled=!!on;try{localStorage.setItem('shiva_tunnel',tunnelEnabled?'1':'0')}catch(e){}updateBadge()}
+function setTunnel(on){tunnelEnabled=!!on;try{localStorage.setItem('shiva_tunnel',tunnelEnabled?'1':'0')}catch(e){}updateBadge();try{if(typeof syncVpnUi==='function')syncVpnUi();}catch(e){}}
 function setMode(m){mode=m;document.querySelectorAll('.mode').forEach(function(e){e.classList.toggle('on',e.dataset.mode===m)});var sm=document.getElementById('stMode');if(sm)sm.textContent=m==='search'?'BRAVE':m.toUpperCase();updateBadge()}
 document.querySelectorAll('.mode').forEach(function(e){e.addEventListener('click',function(){setMode(e.dataset.mode)})});
 document.querySelectorAll('a.app').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();panelOpen(a.getAttribute('href'));});});var telegramBtn=document.getElementById('telegram-light-button');if(telegramBtn)telegramBtn.addEventListener('click',function(){var on=telegramBtn.classList.toggle('telegram-on');telegramBtn.setAttribute('aria-pressed',on?'true':'false')});var igBtn=document.getElementById('uv-toggle-btn-ig'),ghBtn=document.getElementById('uv-toggle-btn-gh'),fbBtn=document.getElementById('uv-toggle-btn-fb'),composioBtn=document.getElementById('composio-button');if(fbBtn)fbBtn.addEventListener('click',function(){var on=fbBtn.classList.toggle('fb-on');fbBtn.setAttribute('aria-pressed',on?'true':'false')});if(composioBtn)composioBtn.addEventListener('click',function(){var on=composioBtn.classList.toggle('composio-on');composioBtn.setAttribute('aria-pressed',on?'true':'false')});document.querySelectorAll('a.app-site-link').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();panelOpen(a.getAttribute('href'))})});
@@ -2307,9 +2836,8 @@ var grapeBtn=document.getElementById('grapeBtn'),grapeRing=grapeBtn&&grapeBtn.qu
 if(grapeBtn&&grapeRing){grapeBtn.addEventListener('click',function(){for(var i=0;i<7;i++){var particle=document.createElement('span');particle.className='grape-particle';var sx=(Math.random()-.5)*20,sy=(Math.random()-.5)*20;particle.style.left='calc(50% + '+sx+'px)';particle.style.top='calc(50% + '+sy+'px)';particle.style.setProperty('--tx',((Math.random()-.5)*35)+'px');particle.style.setProperty('--ty',(40+Math.random()*25)+'px');var delay=Math.random()*.3,duration=1.5+Math.random();particle.style.animation='grape-fall '+duration+'s cubic-bezier(.25,.46,.45,.94) '+delay+'s forwards';grapeRing.appendChild(particle);setTimeout(function(el){return function(){el.remove();};}(particle),(duration+delay)*1000+200);}});}
 
 var ring=document.getElementById('ring'),vpnTitle=document.getElementById('vpnTitle'),vpnMeta=document.getElementById('vpnMeta');
-async function check(){var t0=performance.now();try{var r=await fetch('/health',{cache:'no-store'});var d=await r.json();var ms=Math.max(1,Math.round(performance.now()-t0));if(r.ok&&d.ok){serverOn=true;ring.textContent='ON';vpnTitle.textContent='TUNNEL READY';vpnMeta.innerHTML='SERVER · FRANKFURT<br>PING · '+ms+' MS · '+(d.hyperbrowser?'AGENT ONLINE':'');var ss=document.getElementById('stServer'),sp=document.getElementById('stPing');if(ss)ss.textContent='ONLINE';if(sp)sp.textContent=ms+' MS';updateBadge();return}}catch(e){}serverOn=false;ring.textContent='···';vpnTitle.textContent='WAKING SERVER';vpnMeta.innerHTML='SERVER · FRANKFURT<br>PING · —';var ss=document.getElementById('stServer');if(ss)ss.textContent='WAKING';updateBadge()}
-document.getElementById('recheck').addEventListener('click',check);
-document.getElementById('enableTunnel').addEventListener('click',function(){setTunnel(!tunnelEnabled);setMode('tunnel');document.getElementById('browser').scrollIntoView({behavior:'smooth'});document.getElementById('q').focus()});
+async function check(){var t0=performance.now();try{var r=await fetch('/health',{cache:'no-store'});var d=await r.json();var ms=Math.max(1,Math.round(performance.now()-t0));if(r.ok&&d.ok){serverOn=true;if(ring)ring.textContent='ON';if(vpnTitle)vpnTitle.textContent='TUNNEL READY';if(vpnMeta)vpnMeta.innerHTML='SERVER · FRANKFURT<br>PING · '+ms+' MS · '+(d.hyperbrowser?'AGENT ONLINE':'');var ss=document.getElementById('stServer'),sp=document.getElementById('stPing');if(ss)ss.textContent='ONLINE';if(sp)sp.textContent=ms+' MS';updateBadge();return}}catch(e){}serverOn=false;if(ring)ring.textContent='···';if(vpnTitle)vpnTitle.textContent='WAKING SERVER';if(vpnMeta)vpnMeta.innerHTML='SERVER · FRANKFURT<br>PING · —';var ss=document.getElementById('stServer');if(ss)ss.textContent='WAKING';updateBadge()}
+var __vpnToggle=document.getElementById('moodyOwlToggle');function syncVpnUi(){var st=document.getElementById('vpnStage');if(st)st.classList.toggle('moody-live',!!tunnelEnabled);if(__vpnToggle)__vpnToggle.checked=!!tunnelEnabled;}if(__vpnToggle)__vpnToggle.addEventListener('change',function(){setTunnel(__vpnToggle.checked);syncVpnUi();});syncVpnUi();
 try{var __pb=document.getElementById('panelBrowser');if(__pb&&tunnelEnabled){__pb.src=tunnelUrl('https://search.brave.com');var __pc=document.getElementById('pbCurrent');if(__pc)__pc.textContent='BRAVE';}}catch(e){}check();setInterval(check,30000);
 </script>
 
