@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHIWA CORE | پنل ساخت کانفیگ</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07070f;color:#eef;font-family:Tahoma,system-ui,sans-serif;min-height:100vh;background-image:radial-gradient(60rem 30rem at 80% -10%,rgba(123,47,247,.25),transparent),radial-gradient(50rem 26rem at 0% 110%,rgba(0,198,255,.18),transparent)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin:6px 0 16px}
+.logo{font-weight:900;letter-spacing:.3em;font-size:20px}.logo span{background:linear-gradient(90deg,#7b2ff7,#00c6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dot{display:inline-flex;align-items:center;gap:7px;background:#10101d;border:1px solid #26264a;border-radius:999px;padding:7px 12px;font-size:12px}
+.dot i{width:9px;height:9px;border-radius:50%;background:#2ee06f;box-shadow:0 0 10px #2ee06f;display:inline-block}
+.card{background:rgba(16,16,28,.9);border:1px solid #26264a;border-radius:18px;padding:16px;margin:12px 0;backdrop-filter:blur(6px)}
+h2{font-size:14px;letter-spacing:.08em;margin:0 0 12px;color:#cfe}
+label{font-size:12px;color:#9ab;display:block;margin:8px 0 5px}
+input,select{width:100%;background:#0a0a17;color:#fff;border:1px solid #33335f;border-radius:12px;padding:12px;font-family:inherit}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.chip{border:1px solid #33335f;background:#0a0a17;color:#cde;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:13px}
+.chip.on{background:linear-gradient(90deg,#7b2ff7,#00c6ff);color:#fff;border:0;font-weight:700}
+button{background:linear-gradient(90deg,#7b2ff7,#00c6ff);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer;font-family:inherit}
+button.ghost{background:#1a1a2e}button.danger{background:#3a1030}button.sm{padding:8px 13px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#0d0d1a;border:1px solid #23233f;border-radius:14px;padding:12px;text-align:center}
+.stat b{font-size:22px;display:block}.stat span{font-size:11px;color:#9ab}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:11px;word-break:break-all;color:#aef;direction:ltr;text-align:left}
+.muted{color:#8fa;font-size:12px;line-height:1.9}
+.bar{height:7px;background:#1b1b2e;border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#00c6ff,#2ee06f)}
+.badge{font-size:11px;border-radius:99px;padding:3px 10px}
+.ok{background:#0f2e1c;color:#5df59b}.bad{background:#2e0f22;color:#f58db1}
+.qrbox{background:#fff;padding:8px;display:inline-block;border-radius:10px;margin-top:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.head2{display:flex;justify-content:space-between;align-items:center}
+footer{color:#789;font-size:12px;line-height:2;text-align:center;margin-top:18px}
+.empty{color:#89a;text-align:center;padding:18px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">SHIWA <span>CORE</span></div>
+  <div class="dot"><i></i> سرور آنلاین</div>
+</header>
+
+<div class="card" id="authBox">
+  <h2>🔐 ورود ادمین</h2>
+  <label>کلید ادمین</label>
+  <input id="key" type="password" placeholder="Admin key">
+  <div class="row"><button id="enter">ورود به پنل</button></div>
+</div>
+
+<div id="app" style="display:none">
+  <div class="card">
+    <h2>⚡ ساخت کانفیگ جدید</h2>
+    <label>اسم کانفیگ</label>
+    <input id="label" placeholder="مثلاً: گوشی من">
+    <label>مدت اعتبار</label>
+    <div class="chips" id="chips">
+      <button class="chip" data-d="7">۷ روز</button>
+      <button class="chip on" data-d="30">۳۰ روز</button>
+      <button class="chip" data-d="90">۹۰ روز</button>
+      <button class="chip" data-d="365">۱ سال</button>
+    </div>
+    <div class="row"><button id="gen">ساخت کانفیگ 🚀</button></div>
+    <div class="muted">کانفیگ‌ها خودکار بعد از پایان مدت از کار می‌افتن.</div>
+  </div>
+
+  <div class="card">
+    <h2>📊 آمار</h2>
+    <div class="stats">
+      <div class="stat"><b id="stAll">0</b><span>کل کانفیگ‌ها</span></div>
+      <div class="stat"><b id="stOk">0</b><span>فعال</span></div>
+      <div class="stat"><b id="stBad">0</b><span>منقضی</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="head2"><h2 style="margin:0">📦 کانفیگ‌های من</h2>
+    <div class="row" style="margin:0">
+      <button class="ghost sm" id="exp">خروجی بکاپ</button>
+      <button class="ghost sm" id="impBtn">ورود بکاپ</button>
+      <input type="file" id="imp" accept=".json" style="display:none">
+    </div></div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<footer>ایمپورت: لینک کانفیگ را کپی کنید و در v2rayNG یا Streisand یا Nekoray از گزینه Import from clipboard وارد کنید.<br>SHIWA CORE — پنل شخصی ساخت کانفیگ</footer>
+</div>
+
+<script>
+var HOST='shado-agent.onrender.com';
+var K=new URLSearchParams(location.search).get('k')||sessionStorage.getItem('sk')||'';
+var days=30;
+if(K){sessionStorage.setItem('sk',K);show();}
+document.getElementById('enter').onclick=function(){K=document.getElementById('key').value.trim();sessionStorage.setItem('sk',K);show();};
+function show(){if(!K)return;document.getElementById('authBox').style.display='none';document.getElementById('app').style.display='block';render();}
+document.getElementById('chips').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');days=parseInt(c.dataset.d,10);});
+function load(){try{return JSON.parse(localStorage.getItem('shiwa_configs_v2')||'[]');}catch(e){return[];}}
+function save(a){localStorage.setItem('shiwa_configs_v2',JSON.stringify(a));}
+function link(u,label){return 'vless://'+u+'@'+HOST+':443?encryption=none&security=tls&sni='+HOST+'&fp=chrome&type=ws&host='+HOST+'&path='+encodeURIComponent('/vless?ed=2048')+'#'+encodeURIComponent(label||'Shiwa');}
+function copy(t){navigator.clipboard.writeText(t).then(function(){alert('کپی شد ✅');});}
+function stats(a){var ok=a.filter(function(c){return c.exp>Date.now()}).length;document.getElementById('stAll').textContent=a.length;document.getElementById('stOk').textContent=ok;document.getElementById('stBad').textContent=a.length-ok;}
+function render(){
+  var a=load();stats(a);
+  var el=document.getElementById('list');el.innerHTML='';
+  if(!a.length){el.innerHTML='<div class="empty">هنوز کانفیگی نساختی — از بالا اولیشو بساز 🚀</div>';return;}
+  a.forEach(function(c,i){
+    var left=Math.max(0,c.exp-Date.now()),total=Math.max(1,c.exp-(c.created||c.exp-30*864e5));
+    var pct=Math.min(100,Math.round(left/total*100)),alive=c.exp>Date.now();
+    var d=document.createElement('div');d.className='card';d.style.margin='10px 0';
+    d.innerHTML='<div class="head2"><b></b><span class="badge '+(alive?'ok':'bad')+'">'+(alive?'فعال':'منقضی')+'</span></div><div class="mono"></div><div class="muted">انقضا: '+new Date(c.exp).toLocaleDateString('fa-IR')+' — باقی‌مونده: '+pct+'٪</div><div class="bar"><i style="width:'+pct+'%"></i></div>';
+    d.querySelector('b').textContent=c.label||'Config';
+    d.querySelector('.mono').textContent=c.uuid;
+    var row=document.createElement('div');row.className='row';
+    var b1=document.createElement('button');b1.textContent='کپی کانفیگ';b1.onclick=function(){copy(link(c.uuid,c.label));};
+    var b2=document.createElement('button');b2.className='ghost';b2.textContent='QR';
+    var qd=document.createElement('div');
+    b2.onclick=function(){qd.innerHTML='';var q=document.createElement('div');q.className='qrbox';qd.appendChild(q);try{new QRCode(q,{text:link(c.uuid,c.label),width:160,height:160});}catch(e){qd.textContent='QR لود نشد';}};
+    var b3=document.createElement('button');b3.className='danger';b3.textContent='حذف';
+    b3.onclick=function(){if(confirm('این کانفیگ از پنل حذف بشه؟')){var a2=load();a2.splice(i,1);save(a2);render();}};
+    row.appendChild(b1);row.appendChild(b2);row.appendChild(b3);
+    d.appendChild(row);d.appendChild(qd);el.appendChild(d);
+  });
+}
+document.getElementById('gen').onclick=function(){
+  var label=document.getElementById('label').value.trim()||'Shiwa';
+  function add(uuid){var a=load();a.unshift({label:label,uuid:uuid,created:Date.now(),exp:Date.now()+days*864e5});save(a);render();alert('کانفیگ ساخته شد ✅');}
+  fetch('/api/gen?k='+encodeURIComponent(K),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({label:label,days:days})})
+  .then(function(r){return r.json();})
+  .then(function(d){if(d.uuid)add(d.uuid);else throw 0;})
+  .catch(function(){add((crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(ch){var r=Math.random()*16|0;return (ch=='x'?r:(r&0x3|0x8)).toString(16);}))) });
+};
+document.getElementById('exp').onclick=function(){
+  var blob=new Blob([localStorage.getItem('shiwa_configs_v2')||'[]'],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shiwa-configs-backup.json';a.click();
+};
+document.getElementById('impBtn').onclick=function(){document.getElementById('imp').click();};
+document.getElementById('imp').addEventListener('change',function(){
+  var f=this.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var a=JSON.parse(r.result);if(Array.isArray(a)){save(a);render();alert('بکاپ برگشت ✅');}}catch(e){alert('فایل نامعتبره');}};
+  r.readAsText(f);
+});
+</script>
+</body>
+</html>
