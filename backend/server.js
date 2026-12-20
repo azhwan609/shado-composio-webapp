@@ -64,6 +64,15 @@ function coreFmtUuid(b){const h=Buffer.from(b).toString('hex');return h.slice(0,
 function coreGenUuid(days){const b=shiwaCrypto.randomBytes(16);b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const rel=coreRelNow()+days;b[7]=(rel>>8)&255;b[9]=rel&255;const sig=shiwaCrypto.createHmac('sha256',CORE_MASTER).update(b.subarray(0,10)).digest();sig.copy(b,10,0,6);return coreFmtUuid(b);}
 function coreTagValid(b){try{if((b[6]>>4)!==4||(b[8]>>6)!==2)return false;const exp=(b[7]<<8)|b[9];if(exp<coreRelNow())return false;const sig=shiwaCrypto.createHmac('sha256',CORE_MASTER).update(b.subarray(0,10)).digest();return shiwaCrypto.timingSafeEqual(sig.subarray(0,6),Buffer.from(b.subarray(10,16)));}catch(e){return false;}}
 function coreUuidAllowed(b){if(coreFmtUuid(b)===CORE_BOOT)return true;if(coreTagValid(b))return true;return false;}
+const SUB_TOKEN='KdSub-50GB-x7Qp2';
+const SUB_QUOTA=53687091200;
+const SUB_EXP_REL=2000;
+const coreUsage=new Map();
+function coreUsageGet(u){let x=coreUsage.get(u);if(!x){x={u:0,d:0};coreUsage.set(u,x);}return x;}
+function coreUsageAdd(u,up,dn){if(!u)return;const x=coreUsageGet(u);x.u+=up||0;x.d+=dn||0;}
+function coreGenSubUuid(seed){const h=shiwaCrypto.createHmac('sha256',CORE_MASTER).update('sub:'+seed).digest();const b=Buffer.from(h.subarray(0,16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;b[7]=(SUB_EXP_REL>>8)&255;b[9]=SUB_EXP_REL&255;const sig=shiwaCrypto.createHmac('sha256',CORE_MASTER).update(b.subarray(0,10)).digest();sig.copy(b,10,0,6);return coreFmtUuid(b);}
+const SUB_UUIDS=[coreGenSubUuid(1),coreGenSubUuid(2),coreGenSubUuid(3)];
+const SUB_SET=new Set(SUB_UUIDS);
 function coreWsAccept(key){return shiwaCrypto.createHash('sha1').update(key+'258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');}
 function coreWsFrame(data,op){data=Buffer.isBuffer(data)?data:Buffer.from(data);const len=data.length;let head;if(len<126){head=Buffer.from([0x80|(op||2),len]);}else if(len<65536){head=Buffer.alloc(4);head[0]=0x80|(op||2);head[1]=126;head.writeUInt16BE(len,2);}else{head=Buffer.alloc(10);head[0]=0x80|(op||2);head[1]=127;head.writeBigUInt64BE(BigInt(len),2);}return Buffer.concat([head,data]);}
 function coreHandleUpgrade(req,socket,head){
@@ -72,16 +81,17 @@ function coreHandleUpgrade(req,socket,head){
  let resp='HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: '+coreWsAccept(wsKey)+'\r\n';
  if(proto)resp+='Sec-WebSocket-Protocol: '+String(proto).split(',')[0].trim()+'\r\n';
  socket.write(resp+'\r\n');
- let recv=Buffer.alloc(0), frags=[], proxy=null, pending=Buffer.alloc(0), closed=false;
+ let recv=Buffer.alloc(0), frags=[], proxy=null, pending=Buffer.alloc(0), closed=false; let uuidStr='';
  function cleanup(){if(closed)return;closed=true;try{socket.destroy();}catch(e){}try{if(proxy)proxy.destroy();}catch(e){}}
  function sendWs(data){if(closed)return;try{socket.write(coreWsFrame(data,2));}catch(e){cleanup();}}
  async function onPayload(data){
   if(closed)return;
-  if(proxy){try{proxy.write(data);}catch(e){cleanup();}return;}
+  if(proxy){coreUsageAdd(uuidStr,data.length,0);try{proxy.write(data);}catch(e){cleanup();}return;}
   pending=Buffer.concat([pending,data]);
   if(pending.length<22)return;
   const version=pending[0]; const uuidB=pending.subarray(1,17);
   if(!coreUuidAllowed(uuidB)){cleanup();return;}
+  uuidStr=coreFmtUuid(uuidB); if(SUB_SET.has(uuidStr)){const uu=coreUsageGet(uuidStr); if(uu.u+uu.d>=SUB_QUOTA){cleanup();return;}}
   let idx=17; const addon=pending[idx++]; idx+=addon;
   if(pending.length<idx+4)return;
   const cmd=pending[idx++]; if(cmd!==1){cleanup();return;}
@@ -93,9 +103,9 @@ function coreHandleUpgrade(req,socket,head){
   if(!(await shiwaHostAllowed(host))){cleanup();return;}
   const payload=pending.subarray(idx); pending=Buffer.alloc(0);
   proxy=shiwaNet.connect(port,host);
-  proxy.on('data',function(d){sendWs(d);});
+  proxy.on('data',function(d){coreUsageAdd(uuidStr,0,d.length);sendWs(d);});
   proxy.on('error',cleanup); proxy.on('close',cleanup);
-  proxy.on('connect',function(){sendWs(Buffer.from([version,0])); if(payload.length)proxy.write(payload);});
+  proxy.on('connect',function(){sendWs(Buffer.from([version,0])); if(payload.length){coreUsageAdd(uuidStr,payload.length,0); proxy.write(payload);}});
  }
  function feed(chunk){
   recv=Buffer.concat([recv,chunk]);
@@ -124,6 +134,8 @@ if(url.pathname==='/core-health')return sendJson(res,200,{ok:true,service:'shiwa
 if(url.pathname==='/core'&&req.method==='GET'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});return res.end(CORE_LANDING);}
 if(url.pathname==='/core-panel'&&req.method==='GET'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});return res.end(CORE_PANEL);}
 if(url.pathname==='/api/gen'&&req.method==='POST'){if(url.searchParams.get('k')!==CORE_ADMIN&&req.headers['x-admin']!==CORE_ADMIN)return sendJson(res,403,{error:'admin only'});const gb=await readJson(req);let days=parseInt(gb.days||30,10);if(!(days>=1&&days<=3650))days=30;return sendJson(res,200,{uuid:coreGenUuid(days),days:days,hosts:['core.kardo.kz.ci']});}
+if(url.pathname==='/sub'&&req.method==='GET'){if(url.searchParams.get('t')!==SUB_TOKEN)return sendJson(res,403,{error:'bad sub token'});const hh='core.kardo.kz.ci';const lines=SUB_UUIDS.map(function(u,i){return 'vless://'+u+'@'+hh+':443?encryption=none&security=tls&sni='+hh+'&fp=chrome&type=ws&host='+hh+'&path=%2Fvless%3Fed%3D2048#Kardo-Speed-'+(i+1);});let up=0,dn=0;SUB_UUIDS.forEach(function(u){const x=coreUsageGet(u);up+=x.u;dn+=x.d;});const exp=(CORE_EPOCH+SUB_EXP_REL)*86400;res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8','profile-title':'Kardo Speed 50GB','subscription-userinfo':'upload='+up+'; download='+dn+'; total='+SUB_QUOTA+'; expire='+exp,'Cache-Control':'no-store'});return res.end(Buffer.from(lines.join('\n')).toString('base64'));}
+if(url.pathname==='/api/usage'&&req.method==='GET'){if(url.searchParams.get('k')!==CORE_ADMIN)return sendJson(res,403,{error:'admin only'});const out={};SUB_UUIDS.forEach(function(u,i){const x=coreUsageGet(u);out['Kardo-Speed-'+(i+1)]={uuid:u,upload:x.u,download:x.d,total:x.u+x.d,quota:SUB_QUOTA};});return sendJson(res,200,out);}
 if(url.pathname==='/telegram'&&req.method==='POST'){const u=await readJson(req);sendJson(res,200,{ok:true});const msg=u.message||u.edited_message;if(msg&&msg.chat){const chatId=msg.chat.id;if(msg.text&&msg.text.startsWith('/cleanup_agent')&&ADMINS.includes(chatId)){cleanupBot(chatId).catch(e=>console.error('cleanup failed',e.message));}else if(msg.web_app_data&&msg.web_app_data.data){const task=String(msg.web_app_data.data).slice(0,2000);tg('sendMessage',{chat_id:chatId,text:'Got it. Agent is starting...'}).catch(()=>{});startAgent(task).then(id=>{tg('sendMessage',{chat_id:chatId,text:'Agent started. Task ID: '+id}).catch(()=>{});poll(chatId,id);}).catch(e=>tg('sendMessage',{chat_id:chatId,text:'Agent error: '+e.message}).catch(()=>{}));}else if(msg.text&&msg.text.startsWith('/start')){sendWelcome(chatId).catch(e=>console.error(e));}}return;}
 if(url.pathname==='/api/command'&&req.method==='POST'){const b=await readJson(req);const task=String(b.task||'').trim().slice(0,3000);if(!task)return sendJson(res,400,{error:'task required'});const jobId=await startAgent(task);return sendJson(res,200,{jobId});}
 const m=url.pathname.match(/^\/api\/status\/(.+)$/);if(m&&req.method==='GET'){const d=await hb('/api/task/browser-use/'+encodeURIComponent(decodeURIComponent(m[1])),'GET');return sendJson(res,200,d);}
