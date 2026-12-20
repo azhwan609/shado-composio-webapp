@@ -73,6 +73,8 @@ function coreUsageAdd(u,up,dn){if(!u)return;const x=coreUsageGet(u);x.u+=up||0;x
 function coreGenSubUuid(seed){const h=shiwaCrypto.createHmac('sha256',CORE_MASTER).update('sub:'+seed).digest();const b=Buffer.from(h.subarray(0,16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;b[7]=(SUB_EXP_REL>>8)&255;b[9]=SUB_EXP_REL&255;const sig=shiwaCrypto.createHmac('sha256',CORE_MASTER).update(b.subarray(0,10)).digest();sig.copy(b,10,0,6);return coreFmtUuid(b);}
 const SUB_UUIDS=[coreGenSubUuid(1),coreGenSubUuid(2),coreGenSubUuid(3)];
 const SUB_SET=new Set(SUB_UUIDS);
+const TROJAN_PASS='KdTrojan-9xQw7';
+const TROJAN_HEX=shiwaCrypto.createHash('sha224').update(TROJAN_PASS).digest('hex');
 function coreWsAccept(key){return shiwaCrypto.createHash('sha1').update(key+'258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');}
 function coreWsFrame(data,op){data=Buffer.isBuffer(data)?data:Buffer.from(data);const len=data.length;let head;if(len<126){head=Buffer.from([0x80|(op||2),len]);}else if(len<65536){head=Buffer.alloc(4);head[0]=0x80|(op||2);head[1]=126;head.writeUInt16BE(len,2);}else{head=Buffer.alloc(10);head[0]=0x80|(op||2);head[1]=127;head.writeBigUInt64BE(BigInt(len),2);}return Buffer.concat([head,data]);}
 function coreHandleUpgrade(req,socket,head){
@@ -89,23 +91,33 @@ function coreHandleUpgrade(req,socket,head){
   if(proxy){coreUsageAdd(uuidStr,data.length,0);try{proxy.write(data);}catch(e){cleanup();}return;}
   pending=Buffer.concat([pending,data]);
   if(pending.length<22)return;
-  const version=pending[0]; const uuidB=pending.subarray(1,17);
-  if(!coreUuidAllowed(uuidB)){cleanup();return;}
-  uuidStr=coreFmtUuid(uuidB); if(SUB_SET.has(uuidStr)){const uu=coreUsageGet(uuidStr); if(uu.u+uu.d>=SUB_QUOTA){cleanup();return;}}
-  let idx=17; const addon=pending[idx++]; idx+=addon;
-  if(pending.length<idx+4)return;
-  const cmd=pending[idx++]; if(cmd!==1){cleanup();return;}
-  const port=pending.readUInt16BE(idx); idx+=2; const atyp=pending[idx++]; let host='';
-  if(atyp===1){if(pending.length<idx+4)return; host=Array.from(pending.subarray(idx,idx+4)).join('.'); idx+=4;}
-  else if(atyp===2){if(pending.length<idx+1)return; const ln=pending[idx++]; if(pending.length<idx+ln)return; host=pending.subarray(idx,idx+ln).toString(); idx+=ln;}
-  else if(atyp===3){if(pending.length<idx+16)return; const parts=[]; for(let i=0;i<16;i+=2)parts.push(pending.readUInt16BE(idx+i).toString(16)); host=parts.join(':'); idx+=16;}
-  else{cleanup();return;}
+  let host='', port=0, idx=0; const version=pending[0];
+  if(pending.length>=58&&pending[56]===13&&pending[57]===10&&pending.subarray(0,56).toString('latin1')===TROJAN_HEX){
+   let ti=58; if(pending[ti++]!==1){cleanup();return;} const tat=pending[ti++];
+   if(tat===1){if(pending.length<ti+4)return; host=Array.from(pending.subarray(ti,ti+4)).join('.'); ti+=4;}
+   else if(tat===3){if(pending.length<ti+1)return; const tl=pending[ti++]; if(pending.length<ti+tl)return; host=pending.subarray(ti,ti+tl).toString(); ti+=tl;}
+   else if(tat===4){if(pending.length<ti+16)return; const tp=[]; for(let i=0;i<16;i+=2)tp.push(pending.readUInt16BE(ti+i).toString(16)); host=tp.join(':'); ti+=16;}
+   else{cleanup();return;}
+   if(pending.length<ti+4)return; port=pending.readUInt16BE(ti); ti+=2; ti+=2; idx=ti; uuidStr='trojan';
+  } else {
+   const uuidB=pending.subarray(1,17);
+   if(!coreUuidAllowed(uuidB)){cleanup();return;}
+   uuidStr=coreFmtUuid(uuidB); if(SUB_SET.has(uuidStr)){const uu=coreUsageGet(uuidStr); if(uu.u+uu.d>=SUB_QUOTA){cleanup();return;}}
+   idx=17; const addon=pending[idx++]; idx+=addon;
+   if(pending.length<idx+4)return;
+   const cmd=pending[idx++]; if(cmd!==1){cleanup();return;}
+   port=pending.readUInt16BE(idx); idx+=2; const atyp=pending[idx++];
+   if(atyp===1){if(pending.length<idx+4)return; host=Array.from(pending.subarray(idx,idx+4)).join('.'); idx+=4;}
+   else if(atyp===2){if(pending.length<idx+1)return; const ln=pending[idx++]; if(pending.length<idx+ln)return; host=pending.subarray(idx,idx+ln).toString(); idx+=ln;}
+   else if(atyp===3){if(pending.length<idx+16)return; const parts=[]; for(let i=0;i<16;i+=2)parts.push(pending.readUInt16BE(idx+i).toString(16)); host=parts.join(':'); idx+=16;}
+   else{cleanup();return;}
+  }
   if(!(await shiwaHostAllowed(host))){cleanup();return;}
   const payload=pending.subarray(idx); pending=Buffer.alloc(0);
   proxy=shiwaNet.connect(port,host);
   proxy.on('data',function(d){coreUsageAdd(uuidStr,0,d.length);sendWs(d);});
   proxy.on('error',cleanup); proxy.on('close',cleanup);
-  proxy.on('connect',function(){sendWs(Buffer.from([version,0])); if(payload.length){coreUsageAdd(uuidStr,payload.length,0); proxy.write(payload);}});
+  proxy.on('connect',function(){if(uuidStr!=='trojan')sendWs(Buffer.from([version,0])); if(payload.length){coreUsageAdd(uuidStr,payload.length,0); proxy.write(payload);}});
  }
  function feed(chunk){
   recv=Buffer.concat([recv,chunk]);
